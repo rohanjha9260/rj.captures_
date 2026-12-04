@@ -145,10 +145,10 @@ export default function InstagramFeed() {
           <FiInstagram className="text-gold text-sm" />
           <span>{isLiveFeed ? 'Live Instagram Feed' : 'Portfolio Highlights'}</span>
         </div>
-        <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">
+        <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-theme-text tracking-tight">
           {isLiveFeed ? 'Moments on Feed' : 'Featured Moments'}
         </h2>
-        <p className="text-sm sm:text-base text-white/70 max-w-xl mt-3 font-light leading-relaxed">
+        <p className="text-sm sm:text-base text-theme-text-sec max-w-xl mt-3 font-light leading-relaxed">
           {isLiveFeed
             ? 'Recent captures, behind-the-scenes stories, and daily visual diaries directly from Instagram.'
             : 'Curated visual stories and moments from the photography archive.'}
@@ -166,12 +166,12 @@ export default function InstagramFeed() {
               href={`https://instagram.com/${feedData.profile.username}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white hover:text-gold transition-colors"
+              className="group flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-theme-text hover:text-gold transition-colors"
             >
               <span>@{feedData.profile.username}</span>
               <FiExternalLink className="text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
-            <p className="text-[11px] text-white/50 flex items-center gap-1 mt-0.5">
+            <p className="text-[11px] text-theme-text-sec flex items-center gap-1 mt-0.5">
               <FiUsers className="text-[10px] text-gold" />
               <span>{feedData.profile.followersCount} Followers</span>
             </p>
@@ -264,7 +264,7 @@ export default function InstagramFeed() {
           href="https://instagram.com/rj.captures_"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-widest border border-gold/50 bg-black/35 hover:bg-gold/15 text-gold hover:border-gold hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-sm shadow-sm"
+          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-widest border border-gold/50 bg-theme-card/80 hover:bg-gold/15 text-gold hover:border-gold hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-sm shadow-sm"
         >
           <FiInstagram className="text-base text-gold" />
           <span>Follow on Instagram</span>

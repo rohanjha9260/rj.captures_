@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { FiHome, FiUser, FiGrid, FiCompass, FiSend } from 'react-icons/fi'
 
@@ -12,22 +12,29 @@ const NAV_ITEMS = [
 
 export default function BottomNav() {
   const [activeTab, setActiveTab] = useState('home')
+  const scrollTickRef = useRef(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight * 0.35
+      if (scrollTickRef.current) return
+      scrollTickRef.current = true
 
-      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
-        const item = NAV_ITEMS[i]
-        const element = document.getElementById(item.id)
-        if (element) {
-          const top = element.offsetTop
-          if (scrollPosition >= top) {
-            setActiveTab(item.id)
-            break
+      window.requestAnimationFrame(() => {
+        scrollTickRef.current = false
+        const scrollPosition = window.scrollY + window.innerHeight * 0.35
+
+        for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+          const item = NAV_ITEMS[i]
+          const element = document.getElementById(item.id)
+          if (element) {
+            const top = element.offsetTop
+            if (scrollPosition >= top) {
+              setActiveTab((prev) => (prev === item.id ? prev : item.id))
+              break
+            }
           }
         }
-      }
+      })
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -47,7 +54,7 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-2xl border-t border-white/10 px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-theme-nav backdrop-blur-2xl border-t border-theme-border px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]"
     >
       <div className="flex items-center justify-around max-w-md mx-auto">
         {NAV_ITEMS.map((item) => {
@@ -60,7 +67,7 @@ export default function BottomNav() {
               href={item.href}
               onClick={(e) => handleClick(e, item.href, item.id)}
               className={`flex flex-col items-center justify-center flex-1 py-1 transition-all duration-300 relative group cursor-pointer ${
-                isActive ? 'text-gold' : 'text-white/50 hover:text-white/80'
+                isActive ? 'text-gold' : 'text-theme-text-sec hover:text-theme-text'
               }`}
             >
               <div className="relative">
@@ -79,7 +86,7 @@ export default function BottomNav() {
               </div>
               <span
                 className={`text-[9px] font-sans tracking-widest uppercase mt-1 font-semibold transition-colors duration-300 ${
-                  isActive ? 'text-gold font-bold' : 'text-white/50'
+                  isActive ? 'text-gold font-bold' : 'text-theme-text-sec'
                 }`}
               >
                 {item.label}

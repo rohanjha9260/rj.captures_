@@ -429,7 +429,7 @@ const ChatBot = () => {
               )}
 
               {/* Input */}
-              <div className="px-2.5 sm:px-3 pb-2.5 sm:pb-3 pt-2 border-t border-white/5 flex-shrink-0">
+              <div className="px-2.5 sm:px-3 pb-2.5 sm:pb-3 pt-2 border-t border-theme-border flex-shrink-0">
                 <div className="flex items-end gap-1.5 sm:gap-2 bg-theme-bg-sec border border-theme-border rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2 focus-within:border-gold/30 transition-all duration-300">
                   <textarea
                     ref={inputRef}
@@ -449,7 +449,7 @@ const ChatBot = () => {
                     style={{
                       background: inputText.trim()
                         ? 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))'
-                        : 'rgba(255,255,255,0.05)',
+                        : 'var(--color-border)',
                     }}
                     aria-label="Send message"
                   >

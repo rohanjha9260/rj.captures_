@@ -144,10 +144,10 @@ export default function PortfolioSection() {
         <span className="text-gold text-xs sm:text-sm tracking-[0.28em] font-semibold uppercase block mb-2">
           Our Work
         </span>
-        <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">
+        <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-theme-text tracking-tight">
           Portfolio
         </h2>
-        <p className="text-sm sm:text-base text-white/70 max-w-xl mt-3 font-light leading-relaxed">
+        <p className="text-sm sm:text-base text-theme-text-sec max-w-xl mt-3 font-light leading-relaxed">
           Explore different worlds through my lens. Each category tells a unique story.
         </p>
       </motion.div>
@@ -163,17 +163,18 @@ export default function PortfolioSection() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: index * 0.1 }}
             onClick={(e) => openCategory(cat, e)}
-            className="w-full text-left group relative flex items-center justify-between py-4 px-2 sm:px-4 rounded-xl border-b border-white/10 hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-all duration-300 cursor-pointer bg-transparent hover:bg-white/[0.02]"
+            className="w-full text-left group relative flex items-center justify-between py-4 px-2 sm:px-4 rounded-xl border-b border-theme-border hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-all duration-300 cursor-pointer bg-transparent hover:bg-theme-card/50"
           >
             {/* Left: Thumbnail + Titles */}
             <div className="flex items-center gap-3.5 sm:gap-5 flex-1 min-w-0 pr-3">
               {/* Thumbnail */}
-              <div className="relative w-20 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden flex-shrink-0 border border-white/10 group-hover:border-gold/40 transition-colors">
+              <div className="relative w-20 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden flex-shrink-0 border border-theme-border group-hover:border-gold/40 transition-colors">
                 <img
-                  src={cat.thumbnail}
+                  src={cat.thumbnail.replace('.webp', '-thumb.webp')}
                   alt={cat.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -182,10 +183,10 @@ export default function PortfolioSection() {
                 <span className="font-inter text-gold text-xs sm:text-sm font-semibold tracking-wider block">
                   {cat.num}
                 </span>
-                <h3 className="font-playfair text-base sm:text-xl font-bold text-white group-hover:text-gold transition-colors truncate">
+                <h3 className="font-playfair text-base sm:text-xl font-bold text-theme-text group-hover:text-gold transition-colors truncate">
                   {cat.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-white/60 line-clamp-1 sm:line-clamp-2 mt-0.5 font-light">
+                <p className="text-xs sm:text-sm text-theme-text-sec line-clamp-1 sm:line-clamp-2 mt-0.5 font-light">
                   {cat.description}
                 </p>
               </div>
@@ -272,9 +273,10 @@ export default function PortfolioSection() {
                     className="group relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 hover:border-gold/60 bg-theme-card/50 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold text-left cursor-pointer shadow-md hover:shadow-gold-sm"
                   >
                     <img
-                      src={img}
+                      src={img.replace('.webp', '-thumb.webp')}
                       alt={`${selectedCategory.title} capture ${idx + 1}`}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
 

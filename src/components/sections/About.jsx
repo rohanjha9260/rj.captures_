@@ -111,7 +111,7 @@ export default function About() {
     <section
       id="about"
       ref={ref}
-      className="relative py-20 px-6 sm:px-12 lg:px-20 max-w-5xl mx-auto overflow-hidden text-white"
+      className="relative py-20 px-6 sm:px-12 lg:px-20 max-w-5xl mx-auto overflow-hidden text-theme-text"
     >
       {/* ── Background Subtle Glow ── */}
       <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-gold/3 rounded-full blur-3xl pointer-events-none" />
@@ -119,18 +119,30 @@ export default function About() {
       {/* ══════════════════════════════════════════════════════════════════
           1. TOP HERO: BIO (LEFT) + PHOTOGRAPHER PHOTO (RIGHT BLENDED)
           ══════════════════════════════════════════════════════════════════ */}
-      <div className="relative min-h-[460px] sm:min-h-[500px] flex items-center justify-between overflow-hidden rounded-3xl mb-12 sm:mb-16">
-        {/* ── Photographer Photo (Positioned on Right & Blended into Darkness) ── */}
-        <div className="absolute right-0 top-0 bottom-0 w-3/4 sm:w-7/12 lg:w-1/2 pointer-events-none z-0">
+      <div className="relative min-h-[460px] sm:min-h-[500px] flex items-center justify-between overflow-hidden -mx-6 px-6 sm:mx-0 sm:px-0 sm:rounded-3xl bg-theme-bg-sec sm:border sm:border-theme-border mb-12 sm:mb-16">
+        {/* ── Photographer Photo (Full Screen Width on Mobile, Right Blended on Desktop) ── */}
+        <div className="absolute inset-0 sm:inset-auto sm:right-0 sm:top-0 sm:bottom-0 w-full sm:w-7/12 lg:w-1/2 pointer-events-none z-0">
           <img
             src="/images/profile.webp"
             alt="Rohan Jha — Photographer"
-            className="w-full h-full object-cover object-top sm:object-center opacity-90 sm:opacity-95"
+            className="w-full h-full object-cover object-[65%_18%] sm:object-center opacity-95"
           />
-          {/* Left-edge smooth fade to black */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 sm:via-black/50 to-transparent" />
-          {/* Bottom & Top soft darkening */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60" />
+          {/* Left-edge smooth fade into theme background (kept tight to left so face remains clearly visible) */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to right, var(--color-about-fade) 0%, var(--color-about-fade) 18%, transparent 62%)',
+            }}
+          />
+          {/* Bottom soft fade into theme background */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to top, var(--color-about-fade) 0%, transparent 35%)',
+            }}
+          />
         </div>
 
         {/* ── Left Content: About Me, Title, Location, Bio, Signature ── */}
@@ -138,35 +150,35 @@ export default function About() {
           initial={{ opacity: 0, x: -20 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="relative z-10 max-w-md sm:max-w-lg pr-4 py-8"
+          className="relative z-10 max-w-md sm:max-w-lg pr-4 py-8 sm:pl-10"
         >
           {/* Overline with small gold line */}
           <div className="flex items-center gap-2 mb-3">
             <span className="w-8 h-[1.5px] bg-gold rounded-full" />
-            <span className="text-[10px] sm:text-xs font-semibold tracking-[0.28em] text-white/70 uppercase">
+            <span className="text-[10px] sm:text-xs font-semibold tracking-[0.28em] text-theme-text-sec uppercase">
               About Me
             </span>
           </div>
 
           {/* Name: Rohan Jha in Large Playfair Display */}
-          <h2 className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight drop-shadow-lg leading-tight">
-            <span className="bg-gradient-to-r from-white via-[#f7e6b5] to-[#d4af37] bg-clip-text text-transparent">
+          <h2 className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+            <span className="bg-gradient-to-r from-[var(--color-text-primary)] via-[var(--color-gold-light)] to-[var(--color-gold)] bg-clip-text text-transparent">
               Rohan Jha
             </span>
           </h2>
 
           {/* Subtitle / Location */}
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-white/75 font-medium mt-2">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-theme-text-sec font-medium mt-2">
             <span>Photographer</span>
-            <span className="text-white/30">|</span>
-            <span className="flex items-center gap-1 text-white/80">
+            <span className="opacity-40">|</span>
+            <span className="flex items-center gap-1 text-theme-text">
               <FiMapPin className="text-gold text-xs" />
               Delhi, India
             </span>
           </div>
 
           {/* Narrative Bio */}
-          <p className="text-white/80 text-xs sm:text-sm sm:text-base leading-relaxed font-light mt-4 max-w-md drop-shadow">
+          <p className="text-theme-text-sec text-xs sm:text-sm sm:text-base leading-relaxed font-light mt-4 max-w-md">
             I am a passionate photographer capturing the beauty of nature, skies,
             and village life through cinematic visuals. Every frame tells a story,
             and I strive to preserve the raw emotions and breathtaking moments that
@@ -175,7 +187,7 @@ export default function About() {
 
           {/* Cursive Signature: Rohan Jha */}
           <div className="mt-4 pt-1">
-            <span className="font-serif italic text-3xl sm:text-4xl text-gold/90 font-light tracking-wide select-none drop-shadow-md">
+            <span className="font-serif italic text-3xl sm:text-4xl text-gold font-light tracking-wide select-none">
               Rohan Jha
             </span>
           </div>
@@ -192,14 +204,14 @@ export default function About() {
         initial={{ opacity: 0, y: 20 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8, delay: 0.15 }}
-        className="mb-14 sm:mb-16 py-6 border-y border-white/10 flex items-center justify-between divide-x divide-white/10 text-center"
+        className="mb-14 sm:mb-16 py-6 border-y border-theme-border flex items-center justify-between divide-x divide-theme-border text-center"
       >
         {STATS.map((stat) => (
           <div key={stat.label} className="flex-1 px-1 sm:px-3">
-            <span className="block font-playfair text-xl sm:text-3xl font-bold text-gold leading-tight drop-shadow">
+            <span className="block font-playfair text-xl sm:text-3xl font-bold text-gold leading-tight">
               {stat.value}
             </span>
-            <span className="block text-[9px] sm:text-xs font-sans tracking-wider uppercase text-white/60 font-medium mt-1">
+            <span className="block text-[9px] sm:text-xs font-sans tracking-wider uppercase text-theme-text-sec font-medium mt-1">
               {stat.label}
             </span>
           </div>
@@ -213,7 +225,7 @@ export default function About() {
         {/* Section Tag */}
         <div className="flex items-center gap-2 mb-6">
           <span className="w-6 h-[1.5px] bg-gold rounded-full" />
-          <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] text-white/70 uppercase">
+          <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] text-theme-text-sec uppercase">
             My Expertise
           </span>
         </div>
@@ -232,10 +244,10 @@ export default function About() {
                 {item.icon}
               </div>
               <div className="leading-tight">
-                <span className="block text-xs sm:text-sm font-semibold text-white/95 group-hover:text-gold transition-colors">
+                <span className="block text-xs sm:text-sm font-semibold text-theme-text group-hover:text-gold transition-colors">
                   {item.title}
                 </span>
-                <span className="block text-[11px] sm:text-xs text-white/60 font-light mt-1">
+                <span className="block text-[11px] sm:text-xs text-theme-text-sec font-light mt-1">
                   {item.subtitle}
                 </span>
               </div>
@@ -251,7 +263,7 @@ export default function About() {
         {/* Tag */}
         <div className="flex items-center gap-2 mb-3">
           <span className="w-6 h-[1.5px] bg-gold rounded-full" />
-          <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] text-white/70 uppercase">
+          <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] text-theme-text-sec uppercase">
             Behind the Lens
           </span>
         </div>
@@ -277,7 +289,7 @@ export default function About() {
           animate={inView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
           onClick={() => setIsVideoModalOpen(true)}
-          className="w-full text-left group relative aspect-[16/8] sm:aspect-[16/7] rounded-3xl overflow-hidden border border-white/15 hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold shadow-2xl bg-black cursor-pointer transition-all duration-300 block"
+          className="w-full text-left group relative aspect-[16/8] sm:aspect-[16/7] rounded-3xl overflow-hidden border border-theme-border hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold shadow-2xl bg-black cursor-pointer transition-all duration-300 block"
         >
           {/* Landscape Photo Silhouette */}
           <img

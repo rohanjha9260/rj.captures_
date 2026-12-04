@@ -1,16 +1,20 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiArrowUp } from 'react-icons/hi'
 
 const BackToTop = () => {
   const [isVisible, setIsVisible] = useState(false)
+  const scrollTickRef = useRef(false)
 
   const toggleVisibility = () => {
-    if (window.scrollY > 300) {
-      setIsVisible(true)
-    } else {
-      setIsVisible(false)
-    }
+    if (scrollTickRef.current) return
+    scrollTickRef.current = true
+
+    window.requestAnimationFrame(() => {
+      scrollTickRef.current = false
+      const shouldShow = window.scrollY > 300
+      setIsVisible((prev) => (prev === shouldShow ? prev : shouldShow))
+    })
   }
 
   const scrollToTop = () => {
@@ -21,7 +25,8 @@ const BackToTop = () => {
   }
 
   useEffect(() => {
-    window.addEventListener('scroll', toggleVisibility)
+    window.addEventListener('scroll', toggleVisibility, { passive: true })
+    toggleVisibility()
     return () => {
       window.removeEventListener('scroll', toggleVisibility)
     }

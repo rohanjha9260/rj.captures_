@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
 import PortfolioSection from './components/sections/PortfolioSection'
-import FilmStrip from './components/portfolio/FilmStrip'
 import About from './components/sections/About'
 import InstagramFeed from './components/sections/InstagramFeed'
 import Contact from './components/sections/Contact'
@@ -87,9 +86,6 @@ function App() {
 
         {/* ── 2. PORTFOLIO PAGE (Our Work / 5 Categories) ── */}
         <PortfolioSection />
-
-        {/* ── Cinematic 35mm Infinite Film Reel ── */}
-        <FilmStrip />
 
         {/* ── 3. ABOUT PAGE (About Me / Rohan Jha Story, Stats, Expertise) ── */}
         <About />

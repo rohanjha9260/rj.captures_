@@ -49,7 +49,7 @@ export default function Navbar({ isScrolled }) {
       <nav
         className={`floating-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? 'scrolled bg-black/85 backdrop-blur-xl border-b border-white/5 shadow-2xl'
+            ? 'scrolled bg-theme-nav backdrop-blur-xl border-b border-theme-border shadow-lg'
             : 'bg-transparent'
         }`}
       >
@@ -73,7 +73,11 @@ export default function Navbar({ isScrolled }) {
                     RJ
                   </span>
                 </div>
-                <span className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-white group-hover:text-gold transition-colors duration-300 font-sans uppercase">
+                <span
+                  className={`text-xs sm:text-sm font-semibold tracking-[0.25em] ${
+                    isScrolled ? 'text-theme-text' : 'text-white'
+                  } group-hover:text-gold transition-colors duration-300 font-sans uppercase`}
+                >
                   RJ CAPTURES
                 </span>
               </a>
@@ -91,7 +95,7 @@ export default function Navbar({ isScrolled }) {
                   transition={{ duration: 0.5, delay: index * 0.08 }}
                   className={`underline-animation px-4 py-2 rounded-md text-xs font-semibold tracking-widest uppercase transition-colors duration-300 ${
                     isScrolled
-                      ? 'text-white/90 hover:text-gold'
+                      ? 'text-theme-text hover:text-gold'
                       : 'text-white/90 hover:text-gold'
                   }`}
                 >
@@ -134,7 +138,9 @@ export default function Navbar({ isScrolled }) {
               {/* Hamburger Button */}
               <motion.button
                 onClick={() => setIsOpen(!isOpen)}
-                className="relative w-10 h-10 flex items-center justify-center rounded-xl border border-gold/35 hover:border-gold/70 transition-all duration-300 bg-black/25 backdrop-blur-md cursor-pointer"
+                className={`relative w-10 h-10 flex items-center justify-center rounded-xl border border-gold/35 hover:border-gold/70 transition-all duration-300 ${
+                  isScrolled ? 'bg-theme-card/80' : 'bg-black/25'
+                } backdrop-blur-md cursor-pointer`}
                 whileTap={{ scale: 0.92 }}
                 aria-label="Toggle menu"
               >
@@ -199,7 +205,7 @@ export default function Navbar({ isScrolled }) {
                     <a
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.href)}
-                      className="block px-8 py-3 text-2xl font-playfair font-semibold text-gray-200 hover:text-gold transition-colors duration-300 tracking-wider"
+                      className="block px-8 py-3 text-2xl font-playfair font-semibold text-theme-text hover:text-gold transition-colors duration-300 tracking-wider"
                     >
                       {link.name}
                     </a>
@@ -217,7 +223,7 @@ export default function Navbar({ isScrolled }) {
                 <p className="text-gold/60 text-xs tracking-[0.25em] uppercase font-medium">
                   Capturing Nature · Sky · Village Life
                 </p>
-                <p className="text-white/40 text-[10px] tracking-wider mt-2">
+                <p className="text-theme-text-sec text-[10px] tracking-wider mt-2">
                   Delhi, India
                 </p>
               </motion.div>

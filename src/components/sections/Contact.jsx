@@ -93,10 +93,10 @@ export default function Contact() {
         <span className="text-gold text-xs sm:text-sm tracking-[0.28em] font-semibold uppercase block mb-2">
           Get in Touch
         </span>
-        <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">
+        <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-theme-text tracking-tight">
           Let's Connect
         </h2>
-        <p className="text-sm sm:text-base text-white/70 max-w-xl mt-3 font-light leading-relaxed">
+        <p className="text-sm sm:text-base text-theme-text-sec max-w-xl mt-3 font-light leading-relaxed">
           Have a story to capture?
           <br />
           Let's create something amazing together.
@@ -115,8 +115,8 @@ export default function Contact() {
           <div
             className={`p-4 rounded-xl flex items-center gap-2.5 text-xs sm:text-sm ${
               status.type === 'success'
-                ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'
-                : 'bg-red-500/15 border border-red-500/30 text-red-300'
+                ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-500'
+                : 'bg-red-500/15 border border-red-500/30 text-red-500'
             }`}
           >
             <FiCheckCircle className="flex-shrink-0 text-base" />
@@ -125,7 +125,7 @@ export default function Contact() {
         )}
 
         <div>
-          <label htmlFor="contact-name" className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1.5">
+          <label htmlFor="contact-name" className="block text-xs font-semibold text-theme-text uppercase tracking-wider mb-1.5">
             Your Name
           </label>
           <input
@@ -136,12 +136,12 @@ export default function Contact() {
             onChange={handleChange}
             placeholder="Your Name"
             required
-            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-white placeholder:text-white/35 transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1.5">
+          <label htmlFor="contact-email" className="block text-xs font-semibold text-theme-text uppercase tracking-wider mb-1.5">
             Your Email
           </label>
           <input
@@ -152,12 +152,12 @@ export default function Contact() {
             onChange={handleChange}
             placeholder="Your Email"
             required
-            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-white placeholder:text-white/35 transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-subject" className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1.5">
+          <label htmlFor="contact-subject" className="block text-xs font-semibold text-theme-text uppercase tracking-wider mb-1.5">
             Subject
           </label>
           <input
@@ -167,12 +167,12 @@ export default function Contact() {
             value={formData.subject}
             onChange={handleChange}
             placeholder="Subject"
-            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-white placeholder:text-white/35 transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-message" className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1.5">
+          <label htmlFor="contact-message" className="block text-xs font-semibold text-theme-text uppercase tracking-wider mb-1.5">
             Message
           </label>
           <textarea
@@ -183,7 +183,7 @@ export default function Contact() {
             onChange={handleChange}
             placeholder="Message"
             required
-            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-white placeholder:text-white/35 transition-all resize-none"
+            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all resize-none"
           />
         </div>
 
@@ -202,11 +202,11 @@ export default function Contact() {
       <div className="mt-12 sm:mt-14">
         {/* Divider */}
         <div className="flex items-center gap-4 mb-6">
-          <div className="flex-1 h-px bg-white/10" />
-          <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase font-semibold text-white/50">
+          <div className="flex-1 h-px bg-theme-border" />
+          <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase font-semibold text-theme-text-sec">
             Or Reach Me Directly
           </span>
-          <div className="flex-1 h-px bg-white/10" />
+          <div className="flex-1 h-px bg-theme-border" />
         </div>
 
         {/* 2 Contact Items (Borderless & Open) */}
@@ -214,16 +214,16 @@ export default function Contact() {
           {/* Email Item */}
           <a
             href="mailto:rjcaptures.photography@gmail.com"
-            className="flex items-center gap-3.5 py-3 px-2 rounded-xl border-b border-white/10 hover:border-gold/50 bg-transparent hover:bg-white/[0.02] transition-all duration-300 group cursor-pointer"
+            className="flex items-center gap-3.5 py-3 px-2 rounded-xl border-b border-theme-border hover:border-gold/50 bg-transparent hover:bg-theme-card/60 transition-all duration-300 group cursor-pointer"
           >
             <div className="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform flex-shrink-0">
               <FiMail className="w-4 h-4" />
             </div>
             <div className="text-left min-w-0">
-              <span className="text-[10px] tracking-wider uppercase text-white/50 block font-medium">
+              <span className="text-[10px] tracking-wider uppercase text-theme-text-sec block font-medium">
                 Email Me
               </span>
-              <span className="text-xs sm:text-sm font-semibold text-white group-hover:text-gold transition-colors truncate block">
+              <span className="text-xs sm:text-sm font-semibold text-theme-text group-hover:text-gold transition-colors truncate block">
                 rjcaptures.photography@gmail.com
               </span>
             </div>
@@ -234,16 +234,16 @@ export default function Contact() {
             href="https://instagram.com/rj.captures_"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3.5 py-3 px-2 rounded-xl border-b border-white/10 hover:border-gold/50 bg-transparent hover:bg-white/[0.02] transition-all duration-300 group cursor-pointer"
+            className="flex items-center gap-3.5 py-3 px-2 rounded-xl border-b border-theme-border hover:border-gold/50 bg-transparent hover:bg-theme-card/60 transition-all duration-300 group cursor-pointer"
           >
             <div className="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform flex-shrink-0">
               <FiInstagram className="w-4 h-4" />
             </div>
             <div className="text-left min-w-0">
-              <span className="text-[10px] tracking-wider uppercase text-white/50 block font-medium">
+              <span className="text-[10px] tracking-wider uppercase text-theme-text-sec block font-medium">
                 Instagram
               </span>
-              <span className="text-xs sm:text-sm font-semibold text-white group-hover:text-gold transition-colors truncate block">
+              <span className="text-xs sm:text-sm font-semibold text-theme-text group-hover:text-gold transition-colors truncate block">
                 @rj.captures_
               </span>
             </div>
