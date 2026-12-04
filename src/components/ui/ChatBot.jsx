@@ -307,7 +307,7 @@ const ChatBot = () => {
         )}
       </AnimatePresence>
 
-      <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 sm:bottom-8 sm:right-24 md:right-28 z-50 flex flex-col items-end gap-3">
+      <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
         {/* Chat Window */}
         <AnimatePresence>
           {isOpen && (
@@ -429,7 +429,7 @@ const ChatBot = () => {
               )}
 
               {/* Input */}
-              <div className="px-2.5 sm:px-3 pb-2.5 sm:pb-3 pt-2 border-t border-white/5 flex-shrink-0">
+              <div className="px-2.5 sm:px-3 pb-2.5 sm:pb-3 pt-2 border-t border-theme-border flex-shrink-0">
                 <div className="flex items-end gap-1.5 sm:gap-2 bg-theme-bg-sec border border-theme-border rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2 focus-within:border-gold/30 transition-all duration-300">
                   <textarea
                     ref={inputRef}
@@ -449,7 +449,7 @@ const ChatBot = () => {
                     style={{
                       background: inputText.trim()
                         ? 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))'
-                        : 'rgba(255,255,255,0.05)',
+                        : 'var(--color-border)',
                     }}
                     aria-label="Send message"
                   >

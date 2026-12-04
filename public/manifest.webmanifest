@@ -1,0 +1,25 @@
+{
+  "name": "RJ Captures — Cinematic Photography",
+  "short_name": "RJ Captures",
+  "description": "Cinematic photography portfolio by Rohan Jha. Nature, sky, village life, travel, and portraits.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

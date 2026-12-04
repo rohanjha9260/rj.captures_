@@ -129,7 +129,7 @@ export default function PortfolioSection() {
     <section
       id="portfolio"
       ref={ref}
-      className="relative py-20 px-6 sm:px-12 lg:px-20 max-w-7xl mx-auto overflow-hidden"
+      className="relative py-20 w-full md:w-[80%] mx-auto px-6 md:px-0 overflow-hidden"
     >
       {/* Background glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gold/3 rounded-full blur-3xl pointer-events-none" />
@@ -144,10 +144,10 @@ export default function PortfolioSection() {
         <span className="text-gold text-xs sm:text-sm tracking-[0.28em] font-semibold uppercase block mb-2">
           Our Work
         </span>
-        <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">
+        <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-theme-text tracking-tight">
           Portfolio
         </h2>
-        <p className="text-sm sm:text-base text-white/70 max-w-xl mt-3 font-light leading-relaxed">
+        <p className="text-sm sm:text-base text-theme-text-sec max-w-xl mt-3 font-light leading-relaxed">
           Explore different worlds through my lens. Each category tells a unique story.
         </p>
       </motion.div>
@@ -163,17 +163,18 @@ export default function PortfolioSection() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: index * 0.1 }}
             onClick={(e) => openCategory(cat, e)}
-            className="w-full text-left group relative flex items-center justify-between py-4 px-2 sm:px-4 rounded-xl border-b border-white/10 hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-all duration-300 cursor-pointer bg-transparent hover:bg-white/[0.02]"
+            className="w-full h-full text-left group relative flex items-center justify-between py-4 px-2 sm:px-3 rounded-xl border-b border-theme-border hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-all duration-300 cursor-pointer bg-transparent hover:bg-theme-card/50"
           >
             {/* Left: Thumbnail + Titles */}
             <div className="flex items-center gap-3.5 sm:gap-5 flex-1 min-w-0 pr-3">
               {/* Thumbnail */}
-              <div className="relative w-20 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden flex-shrink-0 border border-white/10 group-hover:border-gold/40 transition-colors">
+              <div className="relative w-20 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden flex-shrink-0 border border-theme-border group-hover:border-gold/40 transition-colors">
                 <img
-                  src={cat.thumbnail}
+                  src={cat.thumbnail.replace('.webp', '-thumb.webp')}
                   alt={cat.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -182,10 +183,10 @@ export default function PortfolioSection() {
                 <span className="font-inter text-gold text-xs sm:text-sm font-semibold tracking-wider block">
                   {cat.num}
                 </span>
-                <h3 className="font-playfair text-base sm:text-xl font-bold text-white group-hover:text-gold transition-colors truncate">
+                <h3 className="font-playfair text-base sm:text-xl font-bold text-theme-text group-hover:text-gold transition-colors truncate">
                   {cat.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-white/60 line-clamp-1 sm:line-clamp-2 mt-0.5 font-light">
+                <p className="text-xs sm:text-sm text-theme-text-sec line-clamp-1 mt-0.5 font-light">
                   {cat.description}
                 </p>
               </div>
@@ -219,27 +220,21 @@ export default function PortfolioSection() {
               <button
                 type="button"
                 onClick={closeCategoryGallery}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 !text-white/80 hover:text-gold hover:border-gold/50 hover:bg-gold/10 transition-all text-xs sm:text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 border border-white/10 !text-white/80 hover:text-gold hover:border-gold/50 hover:bg-gold/10 flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer flex-shrink-0"
                 aria-label="Back to Portfolio Categories"
               >
-                <FiArrowLeft className="w-4 h-4 !text-gold" />
-                <span className="!text-white/80">Categories</span>
+                <FiArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 !text-gold" />
               </button>
 
-              <div className="text-center px-2">
-                <span className="text-[10px] sm:text-xs font-semibold tracking-[0.2em] !text-gold uppercase block">
-                  {selectedCategory.num} • {selectedCategory.images.length} Photos
-                </span>
-                <h3 className="font-playfair text-sm sm:text-lg font-bold !text-white truncate max-w-[180px] sm:max-w-md">
-                  {selectedCategory.title}
-                </h3>
-              </div>
+              <h3 className="font-playfair text-base sm:text-xl font-bold !text-white text-center truncate px-3">
+                {selectedCategory.title}
+              </h3>
 
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={closeCategoryGallery}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 border border-white/10 !text-white/80 hover:text-gold hover:border-gold/50 hover:bg-gold/10 flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 border border-white/10 !text-white/80 hover:text-gold hover:border-gold/50 hover:bg-gold/10 flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer flex-shrink-0"
                 aria-label="Close Gallery View"
               >
                 <FiX className="w-4 h-4 sm:w-5 sm:h-5 !text-gold" />
@@ -272,9 +267,10 @@ export default function PortfolioSection() {
                     className="group relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 hover:border-gold/60 bg-theme-card/50 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold text-left cursor-pointer shadow-md hover:shadow-gold-sm"
                   >
                     <img
-                      src={img}
+                      src={img.replace('.webp', '-thumb.webp')}
                       alt={`${selectedCategory.title} capture ${idx + 1}`}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
 

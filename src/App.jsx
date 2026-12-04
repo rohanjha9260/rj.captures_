@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
 import PortfolioSection from './components/sections/PortfolioSection'
-import FilmStrip from './components/portfolio/FilmStrip'
 import About from './components/sections/About'
 import InstagramFeed from './components/sections/InstagramFeed'
 import Contact from './components/sections/Contact'
@@ -72,7 +71,14 @@ function App() {
             transition={{ duration: 0.35 }}
             className="loading-screen"
           >
-            <div className="loader-ring" />
+            <div className="relative w-24 h-24 flex items-center justify-center">
+              <div className="loader-ring" />
+              <img
+                src="/images/logo.webp?v=3"
+                alt="RJ Captures Logo"
+                className="w-20 h-20 rounded-full object-cover shadow-gold-glow"
+              />
+            </div>
             <div className="loader-text">RJ Captures</div>
           </motion.div>
         )}
@@ -87,9 +93,6 @@ function App() {
 
         {/* ── 2. PORTFOLIO PAGE (Our Work / 5 Categories) ── */}
         <PortfolioSection />
-
-        {/* ── Cinematic 35mm Infinite Film Reel ── */}
-        <FilmStrip />
 
         {/* ── 3. ABOUT PAGE (About Me / Rohan Jha Story, Stats, Expertise) ── */}
         <About />
