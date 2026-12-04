@@ -71,7 +71,14 @@ function App() {
             transition={{ duration: 0.35 }}
             className="loading-screen"
           >
-            <div className="loader-ring" />
+            <div className="relative w-24 h-24 flex items-center justify-center">
+              <div className="loader-ring" />
+              <img
+                src="/images/logo.webp?v=3"
+                alt="RJ Captures Logo"
+                className="w-20 h-20 rounded-full object-cover shadow-gold-glow"
+              />
+            </div>
             <div className="loader-text">RJ Captures</div>
           </motion.div>
         )}

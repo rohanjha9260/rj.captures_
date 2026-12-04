@@ -78,17 +78,18 @@ export default function Contact() {
     <section
       id="contact"
       ref={ref}
-      className="relative py-20 px-6 sm:px-12 lg:px-20 max-w-4xl mx-auto overflow-hidden"
+      className="relative py-20 w-full md:w-[80%] mx-auto px-6 md:px-0 overflow-hidden"
     >
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] bg-gold/3 rounded-full blur-3xl pointer-events-none" />
 
+      <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-x-16 items-start">
       {/* ── Section Header (Screen 5: Let's Connect) ── */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}
-        className="text-left mb-8 sm:mb-10"
+        className="lg:col-span-5 text-left mb-8 sm:mb-10 lg:mb-8"
       >
         <span className="text-gold text-xs sm:text-sm tracking-[0.28em] font-semibold uppercase block mb-2">
           Get in Touch
@@ -109,7 +110,7 @@ export default function Contact() {
         initial={{ opacity: 0, y: 20 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8, delay: 0.15 }}
-        className="space-y-3.5 sm:space-y-4"
+        className="lg:col-span-7 lg:row-span-2 lg:col-start-6 lg:row-start-1 space-y-3.5 sm:space-y-4"
       >
         {status && (
           <div
@@ -198,23 +199,20 @@ export default function Contact() {
         </button>
       </motion.form>
 
-      {/* ── Direct Reach Divider & Cards (Screen 5) ── */}
-      <div className="mt-12 sm:mt-14">
-        {/* Divider */}
-        <div className="flex items-center gap-4 mb-6">
-          <div className="flex-1 h-px bg-theme-border" />
-          <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase font-semibold text-theme-text-sec">
+      {/* ── Direct Reach Cards (Screen 5) ── */}
+      <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2 mt-12 sm:mt-14 lg:mt-4">
+        <div className="mb-5">
+          <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase font-semibold text-theme-text-sec whitespace-nowrap">
             Or Reach Me Directly
           </span>
-          <div className="flex-1 h-px bg-theme-border" />
         </div>
 
         {/* 2 Contact Items (Borderless & Open) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-6 lg:gap-4">
           {/* Email Item */}
           <a
             href="mailto:rjcaptures.photography@gmail.com"
-            className="flex items-center gap-3.5 py-3 px-2 rounded-xl border-b border-theme-border hover:border-gold/50 bg-transparent hover:bg-theme-card/60 transition-all duration-300 group cursor-pointer"
+            className="flex items-center gap-3.5 py-3 px-0 hover:px-2 rounded-xl border-b border-theme-border hover:border-gold/50 bg-transparent hover:bg-theme-card/60 transition-all duration-300 group cursor-pointer"
           >
             <div className="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform flex-shrink-0">
               <FiMail className="w-4 h-4" />
@@ -234,7 +232,7 @@ export default function Contact() {
             href="https://instagram.com/rj.captures_"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3.5 py-3 px-2 rounded-xl border-b border-theme-border hover:border-gold/50 bg-transparent hover:bg-theme-card/60 transition-all duration-300 group cursor-pointer"
+            className="flex items-center gap-3.5 py-3 px-0 hover:px-2 rounded-xl border-b border-theme-border hover:border-gold/50 bg-transparent hover:bg-theme-card/60 transition-all duration-300 group cursor-pointer"
           >
             <div className="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform flex-shrink-0">
               <FiInstagram className="w-4 h-4" />
@@ -249,6 +247,7 @@ export default function Contact() {
             </div>
           </a>
         </div>
+      </div>
       </div>
     </section>
   )

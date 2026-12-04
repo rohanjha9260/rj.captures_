@@ -51,13 +51,13 @@ const ImageViewer = ({ images, currentIndex, isOpen, onClose }) => {
           style={{ background: 'rgba(0,0,0,0.97)' }}
           onClick={onClose}
         >
-          {/* Close button — pushed below the navbar on mobile (top-[72px]) */}
+          {/* Close button */}
           <motion.button
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.15 }}
             onClick={onClose}
-            className="absolute top-[72px] sm:top-5 right-4 sm:right-5 z-[100001]
+            className="absolute top-[max(1.25rem,env(safe-area-inset-top))] sm:top-5 right-4 sm:right-5 z-[100001]
                        w-11 h-11 sm:w-12 sm:h-12 rounded-full
                        flex items-center justify-center cursor-pointer
                        bg-black/80 border border-gold/40 backdrop-blur-xl
@@ -106,22 +106,20 @@ const ImageViewer = ({ images, currentIndex, isOpen, onClose }) => {
             </motion.button>
           )}
 
-          {/* Main image — centred, safe padding for nav + arrows */}
+          {/* Main image — centered vertically & horizontally */}
           <motion.div
             key={activeIndex}
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.92 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="relative z-[99999] flex items-center justify-center
-                       px-14 sm:px-20 md:px-24
-                       pt-[80px] sm:pt-0"
+            className="relative z-[99999] w-full max-w-full min-w-0 flex items-center justify-center px-14 sm:px-20 md:px-24"
             onClick={(e) => e.stopPropagation()}
           >
             <img
               src={images[activeIndex]}
               alt={`Photo ${activeIndex + 1}`}
-              className="max-w-[92vw] max-h-[82vh] sm:max-h-[88vh] w-auto h-auto
+              className="max-w-full max-h-[80dvh] sm:max-h-[86dvh] w-auto h-auto
                          object-contain rounded-lg select-none"
               style={{
                 boxShadow: '0 20px 60px rgba(0,0,0,0.9), 0 0 1px rgba(212,175,55,0.25)',
@@ -132,18 +130,18 @@ const ImageViewer = ({ images, currentIndex, isOpen, onClose }) => {
 
           {/* Image counter */}
           {images.length > 1 && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="absolute bottom-5 left-1/2 -translate-x-1/2 z-[100001]
-                         px-4 py-1.5 rounded-full bg-black/65 border border-gold/15
-                         backdrop-blur-sm"
-            >
-              <span className="text-gold/75 text-xs tracking-widest font-medium">
-                {activeIndex + 1} / {images.length}
-              </span>
-            </motion.div>
+            <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] inset-x-0 flex justify-center pointer-events-none z-[100001]">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="px-4 py-1.5 rounded-full bg-black/65 border border-gold/15 backdrop-blur-sm"
+              >
+                <span className="text-gold/75 text-xs tracking-widest font-medium">
+                  {activeIndex + 1} / {images.length}
+                </span>
+              </motion.div>
+            </div>
           )}
         </motion.div>
       )}

@@ -114,7 +114,7 @@ export default function Hero() {
       <div className="h-20 sm:h-24 w-full relative z-10" />
 
       {/* ── Layer 3: Main Left-Aligned Hero Content ── */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 py-4 sm:py-6 flex-1 flex flex-col justify-center">
+      <div className="relative z-10 w-full md:w-[80%] mx-auto px-6 md:px-0 py-4 sm:py-6 flex-1 flex flex-col justify-center">
         <div className="max-w-xl">
           {/* Overline Category */}
           <motion.div
@@ -154,22 +154,14 @@ export default function Hero() {
             </p>
           </motion.div>
 
-          {/* Small Horizontal Gold Accent Divider */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.65 }}
-            style={{ transformOrigin: 'left' }}
-            className="w-14 h-[2px] bg-gold my-4 sm:my-5 rounded-full shadow-gold-glow"
-          />
-
           {/* Poetic Narrative / Story Quote */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.75 }}
+            className="mt-5 sm:mt-6"
           >
-            <p className="font-playfair text-base sm:text-lg text-white/90 leading-relaxed font-normal max-w-sm sm:max-w-md">
+            <p className="font-playfair text-base sm:text-lg text-white/90 leading-relaxed font-normal max-w-sm sm:max-w-lg">
               Every frame holds a story.
               <br />
               I capture the moments that deserve to last forever.
@@ -206,9 +198,9 @@ export default function Hero() {
       </div>
 
       {/* ── Layer 4: Bottom Section (Delhi India Pill & Socials on Right) ── */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 pb-20 sm:pb-8 flex items-end justify-end">
+      <div className="relative z-10 w-full md:w-[80%] mx-auto px-6 md:px-0 pb-20 sm:pb-8 flex items-end justify-end">
         {/* Location Pill & Socials */}
-        <div className="flex flex-col items-end gap-3">
+        <div className="flex flex-col items-end gap-3 sm:mr-14 lg:mr-12">
           {/* Delhi India Pill (Matches Mobile Mockup Screen 1) */}
           <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-gold/30 shadow-lg text-xs text-white/90">
             <FiMapPin className="text-gold text-xs" />

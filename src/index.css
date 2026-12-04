@@ -266,8 +266,10 @@ body {
 }
 
 .loader-ring {
-  width: 60px;
-  height: 60px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border: 3px solid rgba(var(--color-gold-rgb), 0.15);
   border-top: 3px solid var(--color-gold);
   border-radius: 50%;

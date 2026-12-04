@@ -111,7 +111,7 @@ export default function About() {
     <section
       id="about"
       ref={ref}
-      className="relative py-20 px-6 sm:px-12 lg:px-20 max-w-5xl mx-auto overflow-hidden text-theme-text"
+      className="relative py-20 w-full md:w-[80%] mx-auto px-6 md:px-0 overflow-hidden text-theme-text"
     >
       {/* ── Background Subtle Glow ── */}
       <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-gold/3 rounded-full blur-3xl pointer-events-none" />
@@ -119,20 +119,28 @@ export default function About() {
       {/* ══════════════════════════════════════════════════════════════════
           1. TOP HERO: BIO (LEFT) + PHOTOGRAPHER PHOTO (RIGHT BLENDED)
           ══════════════════════════════════════════════════════════════════ */}
-      <div className="relative min-h-[460px] sm:min-h-[500px] flex items-center justify-between overflow-hidden -mx-6 px-6 sm:mx-0 sm:px-0 sm:rounded-3xl bg-theme-bg-sec sm:border sm:border-theme-border mb-12 sm:mb-16">
-        {/* ── Photographer Photo (Full Screen Width on Mobile, Right Blended on Desktop) ── */}
-        <div className="absolute inset-0 sm:inset-auto sm:right-0 sm:top-0 sm:bottom-0 w-full sm:w-7/12 lg:w-1/2 pointer-events-none z-0">
+      <div className="relative min-h-[460px] sm:min-h-[480px] flex items-center justify-between overflow-hidden -mx-6 px-6 sm:mx-0 sm:px-0 sm:rounded-3xl bg-theme-bg-sec sm:border sm:border-theme-border mb-12 sm:mb-16">
+        {/* ── Photographer Photo (Full Screen Width on Mobile, Right Half on Desktop) ── */}
+        <div className="absolute inset-0 sm:inset-auto sm:right-0 sm:top-0 sm:bottom-0 w-full sm:w-1/2 pointer-events-none z-0">
           <img
             src="/images/profile.webp"
             alt="Rohan Jha — Photographer"
-            className="w-full h-full object-cover object-[65%_18%] sm:object-center opacity-95"
+            className="w-full h-full object-cover object-[65%_18%] sm:object-[55%_20%]"
           />
-          {/* Left-edge smooth fade into theme background (kept tight to left so face remains clearly visible) */}
+          {/* Mobile left-edge fade */}
           <div
-            className="absolute inset-0"
+            className="sm:hidden absolute inset-0"
             style={{
               background:
-                'linear-gradient(to right, var(--color-about-fade) 0%, var(--color-about-fade) 18%, transparent 62%)',
+                'linear-gradient(to right, var(--color-about-fade) 0%, var(--color-about-fade) 22%, transparent 58%)',
+            }}
+          />
+          {/* Desktop subtle edge feather (keeps face & portrait crisp and un-washed) */}
+          <div
+            className="hidden sm:block absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to right, var(--color-about-fade) 0%, transparent 28%)',
             }}
           />
           {/* Bottom soft fade into theme background */}
@@ -140,7 +148,7 @@ export default function About() {
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(to top, var(--color-about-fade) 0%, transparent 35%)',
+                'linear-gradient(to top, var(--color-about-fade) 0%, transparent 25%)',
             }}
           />
         </div>
@@ -150,21 +158,19 @@ export default function About() {
           initial={{ opacity: 0, x: -20 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="relative z-10 max-w-md sm:max-w-lg pr-4 py-8 sm:pl-10"
+          className="relative z-10 w-full max-w-md sm:max-w-none sm:w-1/2 pr-4 py-10 sm:pl-12 sm:pr-6"
         >
-          {/* Overline with small gold line */}
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-8 h-[1.5px] bg-gold rounded-full" />
+          {/* Overline */}
+          <div className="mb-3">
             <span className="text-[10px] sm:text-xs font-semibold tracking-[0.28em] text-theme-text-sec uppercase">
               About Me
             </span>
           </div>
 
           {/* Name: Rohan Jha in Large Playfair Display */}
-          <h2 className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-            <span className="bg-gradient-to-r from-[var(--color-text-primary)] via-[var(--color-gold-light)] to-[var(--color-gold)] bg-clip-text text-transparent">
-              Rohan Jha
-            </span>
+          <h2 className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-theme-text">
+            <span className="text-theme-text">Rohan </span>
+            <span className="text-gold">Jha</span>
           </h2>
 
           {/* Subtitle / Location */}
@@ -191,9 +197,6 @@ export default function About() {
               Rohan Jha
             </span>
           </div>
-
-          {/* Small Gold Divider */}
-          <div className="w-14 h-[1.5px] bg-gold/70 mt-3 rounded-full shadow-gold-glow" />
         </motion.div>
       </div>
 
@@ -211,7 +214,7 @@ export default function About() {
             <span className="block font-playfair text-xl sm:text-3xl font-bold text-gold leading-tight">
               {stat.value}
             </span>
-            <span className="block text-[9px] sm:text-xs font-sans tracking-wider uppercase text-theme-text-sec font-medium mt-1">
+            <span className="block text-[9px] sm:text-xs font-sans tracking-wider uppercase text-theme-text-sec font-medium mt-1 sm:whitespace-nowrap">
               {stat.label}
             </span>
           </div>
@@ -221,33 +224,32 @@ export default function About() {
       {/* ══════════════════════════════════════════════════════════════════
           3. MY EXPERTISE (Borderless & Cinematic Typography)
           ══════════════════════════════════════════════════════════════════ */}
-      <div className="mb-14 sm:mb-16">
+      <div className="mb-16 sm:mb-20 py-2 sm:py-4">
         {/* Section Tag */}
-        <div className="flex items-center gap-2 mb-6">
-          <span className="w-6 h-[1.5px] bg-gold rounded-full" />
-          <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] text-theme-text-sec uppercase">
+        <div className="mb-7 sm:mb-8">
+          <span className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-theme-text-sec uppercase">
             My Expertise
           </span>
         </div>
 
-        {/* 6 Expertise Items (Borderless & Open) */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-y-6 gap-x-4 sm:gap-x-8">
+        {/* 6 Expertise Items (Borderless & Balanced Across Laptop Width) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-y-7 gap-x-4 sm:gap-x-6">
           {EXPERTISE.map((item, index) => (
             <motion.div
               key={item.title}
               initial={{ opacity: 0, y: 15 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.06 }}
-              className="group flex items-start gap-3.5 text-left py-1"
+              className="group flex items-center gap-3.5 text-left py-2"
             >
-              <div className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform flex-shrink-0 mt-0.5">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform flex-shrink-0 [&_svg]:w-5 [&_svg]:h-5 sm:[&_svg]:w-6 sm:[&_svg]:h-6">
                 {item.icon}
               </div>
-              <div className="leading-tight">
-                <span className="block text-xs sm:text-sm font-semibold text-theme-text group-hover:text-gold transition-colors">
+              <div className="leading-tight min-w-0">
+                <span className="block text-sm sm:text-base font-semibold text-theme-text group-hover:text-gold transition-colors">
                   {item.title}
                 </span>
-                <span className="block text-[11px] sm:text-xs text-theme-text-sec font-light mt-1">
+                <span className="block text-xs sm:text-sm text-theme-text-sec font-light mt-1">
                   {item.subtitle}
                 </span>
               </div>
@@ -261,8 +263,7 @@ export default function About() {
           ══════════════════════════════════════════════════════════════════ */}
       <div className="mb-12 sm:mb-14">
         {/* Tag */}
-        <div className="flex items-center gap-2 mb-3">
-          <span className="w-6 h-[1.5px] bg-gold rounded-full" />
+        <div className="mb-3">
           <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] text-theme-text-sec uppercase">
             Behind the Lens
           </span>
@@ -278,7 +279,6 @@ export default function About() {
           <blockquote className="font-playfair italic text-xl sm:text-3xl text-gold font-normal leading-snug drop-shadow-md">
             &ldquo;Finding extraordinary beauty in ordinary moments.&rdquo;
           </blockquote>
-          <div className="w-12 h-[1.5px] bg-gold/70 mt-3 rounded-full" />
         </motion.div>
 
         {/* Video / Glimpse Card */}
@@ -289,7 +289,7 @@ export default function About() {
           animate={inView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
           onClick={() => setIsVideoModalOpen(true)}
-          className="w-full text-left group relative aspect-[16/8] sm:aspect-[16/7] rounded-3xl overflow-hidden border border-theme-border hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold shadow-2xl bg-black cursor-pointer transition-all duration-300 block"
+          className="w-full text-left group relative aspect-[16/8] sm:aspect-[16/6] max-h-[440px] rounded-3xl overflow-hidden border border-theme-border hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold shadow-2xl bg-black cursor-pointer transition-all duration-300 block"
         >
           {/* Landscape Photo Silhouette */}
           <img
@@ -310,11 +310,10 @@ export default function About() {
           </div>
 
           {/* Bottom Right Caption: A Glimpse of My Journey */}
-          <div className="absolute bottom-4 right-5 sm:bottom-6 sm:right-7 flex items-center gap-2">
+          <div className="absolute bottom-4 right-5 sm:bottom-6 sm:right-7">
             <span className="text-[10px] sm:text-xs tracking-[0.25em] text-white/80 font-medium uppercase drop-shadow">
               A Glimpse of My Journey
             </span>
-            <span className="w-5 h-px bg-gold" />
           </div>
         </motion.button>
       </div>
@@ -322,7 +321,7 @@ export default function About() {
       {/* ══════════════════════════════════════════════════════════════════
           5. CTA BUTTON: EXPLORE MY WORK →
           ══════════════════════════════════════════════════════════════════ */}
-      <div className="text-center pt-2">
+      <div className="text-center md:text-left pt-2">
         <button
           onClick={scrollToPortfolio}
           className="w-full sm:w-auto px-10 py-4 rounded-full font-bold text-xs sm:text-sm tracking-widest uppercase bg-gradient-to-r from-[#e8c547] via-[#dfb93c] to-[#d4af37] text-black shadow-lg shadow-gold/25 hover:shadow-gold/45 hover:scale-105 active:scale-95 transition-all duration-300 inline-flex items-center justify-center gap-2 cursor-pointer"

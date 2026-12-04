@@ -5,7 +5,6 @@ import {
   FiInstagram,
   FiHeart,
   FiMessageCircle,
-  FiExternalLink,
   FiLayers,
   FiUsers,
 } from 'react-icons/fi'
@@ -129,17 +128,18 @@ export default function InstagramFeed() {
     <section
       id="instagram"
       ref={ref}
-      className="relative py-20 px-6 sm:px-12 lg:px-20 max-w-7xl mx-auto overflow-hidden"
+      className="relative py-20 w-full md:w-[80%] mx-auto px-6 md:px-0 overflow-hidden"
     >
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-gold/3 rounded-full blur-3xl pointer-events-none" />
 
+      <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-x-16 lg:items-center">
       {/* ── Section Header (Screen 4: Moments on Feed) ── */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}
-        className="mb-8 sm:mb-12"
+        className="lg:col-span-5 mb-8 sm:mb-10 lg:mb-0"
       >
         <div className="flex items-center gap-2 text-gold text-xs sm:text-sm tracking-[0.28em] font-semibold uppercase mb-2">
           <FiInstagram className="text-gold text-sm" />
@@ -154,34 +154,37 @@ export default function InstagramFeed() {
             : 'Curated visual stories and moments from the photography archive.'}
         </p>
 
-        {/* Profile Card Pill (Matches Screen 4) */}
-        <div className="flex items-center gap-3.5 mt-6 p-2 pr-4 rounded-full bg-theme-card/70 border border-theme-border/70 backdrop-blur-md w-fit">
+        {/* Single Unified Instagram Profile & Follow CTA */}
+        <a
+          href={`https://instagram.com/${feedData.profile.username}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-3.5 mt-7 p-2 pr-5 rounded-full bg-theme-card/80 border border-theme-border hover:border-gold/60 hover:bg-gold/10 backdrop-blur-md transition-all duration-300 shadow-sm w-fit"
+        >
           <img
             src={feedData.profile.profilePictureUrl}
             alt="Rohan Jha"
             className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-gold/40 shadow-sm"
           />
           <div className="text-left">
-            <a
-              href={`https://instagram.com/${feedData.profile.username}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-theme-text hover:text-gold transition-colors"
-            >
-              <span>@{feedData.profile.username}</span>
-              <FiExternalLink className="text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
+            <span className="block text-xs sm:text-sm font-semibold text-theme-text group-hover:text-gold transition-colors">
+              @{feedData.profile.username}
+            </span>
             <p className="text-[11px] text-theme-text-sec flex items-center gap-1 mt-0.5">
               <FiUsers className="text-[10px] text-gold" />
               <span>{feedData.profile.followersCount} Followers</span>
             </p>
           </div>
-        </div>
+          <span className="ml-2 pl-3.5 border-l border-theme-border text-[11px] font-semibold uppercase tracking-widest text-gold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+            Follow →
+          </span>
+        </a>
       </motion.div>
 
       {/* ── 3x3 Photo Grid (Screen 4: 9 Posts) ── */}
+      <div className="lg:col-span-7">
       {loading ? (
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-4 md:gap-5">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
           {[...Array(9)].map((_, i) => (
             <div
               key={i}
@@ -190,7 +193,7 @@ export default function InstagramFeed() {
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-4 md:gap-5">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
           {feedData.posts.map((post, index) => {
             const imageUrl =
               post.sizes?.medium?.mediaUrl ||
@@ -257,19 +260,7 @@ export default function InstagramFeed() {
           })}
         </div>
       )}
-
-      {/* ── Follow Button (Screen 4) ── */}
-      <div className="mt-10 sm:mt-12 text-center">
-        <a
-          href="https://instagram.com/rj.captures_"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-widest border border-gold/50 bg-theme-card/80 hover:bg-gold/15 text-gold hover:border-gold hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-sm shadow-sm"
-        >
-          <FiInstagram className="text-base text-gold" />
-          <span>Follow on Instagram</span>
-          <span className="font-sans">→</span>
-        </a>
+      </div>
       </div>
     </section>
   )
