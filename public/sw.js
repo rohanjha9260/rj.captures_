@@ -4,15 +4,19 @@ const SHELL_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/images/logo.webp?v=3',
-  '/favicon.png?v=3',
+  '/images/logo.webp?v=4',
+  '/favicon.png?v=4',
 ]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(SHELL_ASSETS))
+      .then((cache) =>
+        cache.addAll(
+          SHELL_ASSETS.map((asset) => new Request(asset, { cache: 'reload' }))
+        )
+      )
       .then(() => self.skipWaiting())
   )
 })
@@ -33,8 +37,14 @@ self.addEventListener('activate', (event) => {
 function networkFirstWithTimeout(event, request, fallbackUrl) {
   const getCached = () =>
     caches
-      .match(request)
-      .then((cached) => cached || (fallbackUrl ? caches.match(fallbackUrl) : undefined))
+      .match(request, { cacheName: CACHE_NAME })
+      .then(
+        (cached) =>
+          cached ||
+          (fallbackUrl
+            ? caches.match(fallbackUrl, { cacheName: CACHE_NAME })
+            : undefined)
+      )
 
   const networkPromise = fetch(request).then((response) => {
     if (response && response.status === 200) {

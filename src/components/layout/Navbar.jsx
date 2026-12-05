@@ -27,6 +27,10 @@ export default function Navbar({ isScrolled }) {
   const installDialogRef = useRef(null)
   const installTriggerRef = useRef(null)
   const wasInstallGuideOpenRef = useRef(false)
+  const mobileMenuBtnRef = useRef(null)
+  const mobileDrawerRef = useRef(null)
+  const firstMobileLinkRef = useRef(null)
+  const wasMobileOpenRef = useRef(false)
   const { theme, setTheme } = useTheme()
 
   useEffect(() => {
@@ -138,13 +142,72 @@ export default function Navbar({ isScrolled }) {
   }, [isOpen])
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
+    if (!isOpen) {
       document.body.style.overflow = ''
+      if (wasMobileOpenRef.current) {
+        wasMobileOpenRef.current = false
+        const btn = mobileMenuBtnRef.current
+        if (btn?.isConnected && btn.offsetParent !== null) {
+          btn.focus()
+        }
+      }
+      return
     }
+
+    const mdQuery = window.matchMedia('(min-width: 768px)')
+    const handleMediaChange = (e) => {
+      if (e.matches) {
+        setIsOpen(false)
+      }
+    }
+    mdQuery.addEventListener('change', handleMediaChange)
+
+    if (mdQuery.matches) {
+      return () => {
+        mdQuery.removeEventListener('change', handleMediaChange)
+      }
+    }
+
+    wasMobileOpenRef.current = true
+    document.body.style.overflow = 'hidden'
+    firstMobileLinkRef.current?.focus()
+
+    const handleKeyDown = (e) => {
+      if (mdQuery.matches) return
+      if (e.key === 'Escape') {
+        setIsOpen(false)
+        return
+      }
+      if (e.key === 'Tab' && mobileDrawerRef.current) {
+        const focusables = Array.from(
+          mobileDrawerRef.current.querySelectorAll('a[href], button:not([disabled])')
+        )
+        if (focusables.length === 0) return
+        const first = focusables[0]
+        const last = focusables[focusables.length - 1]
+        if (e.shiftKey) {
+          if (
+            document.activeElement === first ||
+            !mobileDrawerRef.current.contains(document.activeElement)
+          ) {
+            e.preventDefault()
+            last.focus()
+          }
+        } else if (
+          document.activeElement === last ||
+          !mobileDrawerRef.current.contains(document.activeElement)
+        ) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
     return () => {
       document.body.style.overflow = ''
+      mdQuery.removeEventListener('change', handleMediaChange)
+      window.removeEventListener('keydown', handleKeyDown)
     }
   }, [isOpen])
 
@@ -182,7 +245,7 @@ export default function Navbar({ isScrolled }) {
                 aria-label="RJ Captures Home"
               >
                 <img
-                  src="/images/logo.webp?v=3"
+                  src="/images/logo.webp?v=4"
                   alt="RJ Captures Logo"
                   className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-gold/40 shadow-gold-glow flex-shrink-0 group-hover:scale-105 transition-transform duration-300"
                 />
@@ -279,6 +342,8 @@ export default function Navbar({ isScrolled }) {
 
               {/* Hamburger Button */}
               <motion.button
+                ref={mobileMenuBtnRef}
+                type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 className={`relative w-10 h-10 flex items-center justify-center rounded-xl border border-gold/35 hover:border-gold/70 transition-all duration-300 ${
                   isScrolled ? 'bg-theme-card/80' : 'bg-black/25'
@@ -320,6 +385,10 @@ export default function Navbar({ isScrolled }) {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            ref={mobileDrawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation Menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -345,6 +414,7 @@ export default function Navbar({ isScrolled }) {
                     transition={{ duration: 0.3, delay: index * 0.08 }}
                   >
                     <a
+                      ref={index === 0 ? firstMobileLinkRef : undefined}
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.href)}
                       className="block px-8 py-3 text-2xl font-playfair font-semibold text-theme-text hover:text-gold transition-colors duration-300 tracking-wider"

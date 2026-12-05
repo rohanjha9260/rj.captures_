@@ -1,22 +1,80 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 
 const ImageViewer = ({ images, currentIndex, isOpen, onClose }) => {
   const [activeIndex, setActiveIndex] = useState(currentIndex)
+  const [prevPropIndex, setPrevPropIndex] = useState(currentIndex)
+  const dialogRef = useRef(null)
+  const closeButtonRef = useRef(null)
+  const previousFocusRef = useRef(null)
+  const wasOpenRef = useRef(false)
 
-  useEffect(() => {
+  if (currentIndex !== prevPropIndex) {
+    setPrevPropIndex(currentIndex)
     setActiveIndex(currentIndex)
-  }, [currentIndex])
+  }
 
-  // Keyboard navigation
+  // Keyboard navigation, focus trap & focus restoration
   useEffect(() => {
-    if (!isOpen) return
+    if (!isOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false
+        const prev = previousFocusRef.current
+        if (prev && prev.isConnected) {
+          prev.focus()
+        }
+        previousFocusRef.current = null
+      }
+      return
+    }
+
+    wasOpenRef.current = true
+    previousFocusRef.current =
+      typeof document !== 'undefined' ? document.activeElement : null
+    closeButtonRef.current?.focus()
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') setActiveIndex((i) => (i + 1) % images.length)
-      if (e.key === 'ArrowLeft') setActiveIndex((i) => (i - 1 + images.length) % images.length)
+      if (e.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (e.key === 'ArrowRight') {
+        setActiveIndex((i) => (i + 1) % images.length)
+        return
+      }
+      if (e.key === 'ArrowLeft') {
+        setActiveIndex((i) => (i - 1 + images.length) % images.length)
+        return
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll(
+            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+          )
+        )
+        if (focusables.length === 0) {
+          e.preventDefault()
+          return
+        }
+        const first = focusables[0]
+        const last = focusables[focusables.length - 1]
+        if (e.shiftKey) {
+          if (
+            document.activeElement === first ||
+            !dialogRef.current.contains(document.activeElement)
+          ) {
+            e.preventDefault()
+            last.focus()
+          }
+        } else if (
+          document.activeElement === last ||
+          !dialogRef.current.contains(document.activeElement)
+        ) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
     }
 
     document.body.style.overflow = 'hidden'
@@ -43,6 +101,10 @@ const ImageViewer = ({ images, currentIndex, isOpen, onClose }) => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image Lightbox Viewer"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -53,6 +115,8 @@ const ImageViewer = ({ images, currentIndex, isOpen, onClose }) => {
         >
           {/* Close button */}
           <motion.button
+            ref={closeButtonRef}
+            type="button"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.15 }}
@@ -62,6 +126,7 @@ const ImageViewer = ({ images, currentIndex, isOpen, onClose }) => {
                        flex items-center justify-center cursor-pointer
                        bg-black/80 border border-gold/40 backdrop-blur-xl
                        hover:bg-gold/20 hover:border-gold/70 hover:scale-110
+                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold
                        transition-all duration-300 shadow-lg"
             aria-label="Close image viewer"
           >
