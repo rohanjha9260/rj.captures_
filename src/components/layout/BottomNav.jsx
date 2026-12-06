@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { motion } from 'framer-motion'
 import { FiHome, FiUser, FiGrid, FiCompass, FiSend } from 'react-icons/fi'
 
 const NAV_ITEMS = [
@@ -54,9 +53,9 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-theme-nav backdrop-blur-2xl border-t border-theme-border px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]"
+      className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-4 right-4 z-50 pointer-events-none flex justify-center"
     >
-      <div className="flex items-center justify-around max-w-md mx-auto">
+      <div className="pointer-events-auto w-full max-w-sm flex items-center justify-between gap-1 px-2 py-1.5 rounded-full bg-theme-nav/80 backdrop-blur-2xl border border-gold/25 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon
           const isActive = activeTab === item.id
@@ -66,40 +65,22 @@ export default function BottomNav() {
               key={item.id}
               href={item.href}
               onClick={(e) => handleClick(e, item.href, item.id)}
-              className={`flex flex-col items-center justify-center flex-1 py-1 transition-all duration-300 relative group cursor-pointer ${
+              className={`flex flex-col items-center justify-center flex-1 py-1.5 px-1 rounded-full transition-colors duration-300 relative group cursor-pointer ${
                 isActive ? 'text-gold' : 'text-theme-text-sec hover:text-theme-text'
               }`}
             >
-              <div className="relative">
-                <Icon
-                  className={`w-5 h-5 transition-transform duration-300 ${
-                    isActive ? 'scale-110' : 'group-hover:scale-105'
-                  }`}
-                />
-                {isActive && (
-                  <motion.div
-                    layoutId="bottom-nav-glow"
-                    className="absolute -inset-1 rounded-full bg-gold/20 blur-sm pointer-events-none"
-                    transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                  />
-                )}
-              </div>
+              <Icon
+                className={`w-[18px] h-[18px] transition-transform duration-300 ${
+                  isActive ? 'scale-110' : 'group-hover:scale-105'
+                }`}
+              />
               <span
-                className={`text-[9px] font-sans tracking-widest uppercase mt-1 font-semibold transition-colors duration-300 ${
+                className={`text-[9px] font-sans tracking-wider uppercase mt-0.5 font-semibold transition-colors duration-300 ${
                   isActive ? 'text-gold font-bold' : 'text-theme-text-sec'
                 }`}
               >
                 {item.label}
               </span>
-
-              {/* Active Dot */}
-              {isActive && (
-                <motion.div
-                  layoutId="bottom-nav-dot"
-                  className="w-1 h-1 rounded-full bg-gold shadow-gold-glow mt-0.5"
-                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                />
-              )}
             </a>
           )
         })}

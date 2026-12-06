@@ -15,7 +15,13 @@ const ChatBot = lazy(() => import('./components/ui/ChatBot'))
 
 function App() {
   const [isScrolled, setIsScrolled] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(() => {
+    if (typeof window === 'undefined') return true
+    const isStandalone =
+      window.matchMedia?.('(display-mode: standalone)').matches ||
+      window.navigator?.standalone === true
+    return !isStandalone
+  })
   const [shouldMountChatBot, setShouldMountChatBot] = useState(false)
   const scrollTickRef = useRef(false)
 
@@ -52,13 +58,14 @@ function App() {
     return () => window.clearTimeout(timer)
   }, [])
 
-  // Initial loading screen (900ms)
+  // Initial loading screen (900ms in browser tabs; skipped in installed PWA since OS shows splash)
   useEffect(() => {
+    if (!isLoading) return undefined
     const timer = setTimeout(() => {
       setIsLoading(false)
     }, 900)
     return () => clearTimeout(timer)
-  }, [])
+  }, [isLoading])
 
   return (
     <>
@@ -74,7 +81,7 @@ function App() {
             <div className="relative w-24 h-24 flex items-center justify-center">
               <div className="loader-ring" />
               <img
-                src="/images/logo.webp?v=3"
+                src="/images/logo.webp?v=4"
                 alt="RJ Captures Logo"
                 className="w-20 h-20 rounded-full object-cover shadow-gold-glow"
               />

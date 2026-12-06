@@ -200,7 +200,7 @@ export default function Hero() {
       {/* ── Layer 4: Bottom Section (Delhi India Pill & Socials on Right) ── */}
       <div className="relative z-10 w-full md:w-[80%] mx-auto px-6 md:px-0 pb-20 sm:pb-8 flex items-end justify-end">
         {/* Location Pill & Socials */}
-        <div className="flex flex-col items-end gap-3 sm:mr-14 lg:mr-12">
+        <div className="flex flex-col items-end gap-3 mr-16 lg:mr-12">
           {/* Delhi India Pill (Matches Mobile Mockup Screen 1) */}
           <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-gold/30 shadow-lg text-xs text-white/90">
             <FiMapPin className="text-gold text-xs" />

@@ -23,8 +23,8 @@ function swPrecachePlugin() {
         '/',
         '/index.html',
         '/manifest.webmanifest',
-        '/images/logo.webp?v=3',
-        '/favicon.png?v=3',
+        '/images/logo.webp?v=4',
+        '/favicon.png?v=4',
         ...emittedAssets,
       ]
 

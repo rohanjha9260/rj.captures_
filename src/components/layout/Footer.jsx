@@ -40,7 +40,7 @@ export default function Footer() {
           {/* Brand Lockup & Socials */}
           <div className="flex flex-col items-center text-center md:col-span-6 md:items-start md:text-left">
             <img
-              src="/images/logo.webp?v=3"
+              src="/images/logo.webp?v=4"
               alt="RJ Captures Logo"
               className="w-16 h-16 rounded-full object-cover border border-gold/40 shadow-gold-sm mb-4"
             />
