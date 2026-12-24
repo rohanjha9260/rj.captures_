@@ -82,7 +82,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full min-h-screen h-[100dvh] overflow-hidden bg-black text-white flex flex-col justify-between select-none"
+      className="relative w-full min-h-[100dvh] overflow-hidden bg-black text-white flex flex-col justify-between select-none"
     >
       {/* ── Layer 1: Background Carousel Slides with Ken Burns Effect ── */}
       <div className="absolute inset-0 overflow-hidden z-0">
@@ -114,7 +114,7 @@ export default function Hero() {
       <div className="h-20 sm:h-24 w-full relative z-10" />
 
       {/* ── Layer 3: Main Left-Aligned Hero Content ── */}
-      <div className="relative z-10 w-full md:w-[80%] mx-auto px-6 md:px-0 py-4 sm:py-6 flex-1 flex flex-col justify-center">
+      <div className="relative z-10 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 py-4 sm:py-6 flex-1 flex flex-col justify-center">
         <div className="max-w-xl">
           {/* Overline Category */}
           <motion.div
@@ -134,7 +134,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.35 }}
           >
-            <h1 className="font-playfair text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] drop-shadow-2xl">
+            <h1 className="font-playfair text-4xl min-[380px]:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] drop-shadow-2xl">
               <span className="text-white">RJ </span>
               <span className="bg-gradient-to-r from-[#ffffff] via-[#f7e6b5] to-[#d4af37] bg-clip-text text-transparent">
                 Captures
@@ -198,9 +198,9 @@ export default function Hero() {
       </div>
 
       {/* ── Layer 4: Bottom Section (Delhi India Pill & Socials on Right) ── */}
-      <div className="relative z-10 w-full md:w-[80%] mx-auto px-6 md:px-0 pb-20 sm:pb-8 flex items-end justify-end">
+      <div className="relative z-10 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-8 flex items-end justify-end">
         {/* Location Pill & Socials */}
-        <div className="flex flex-col items-end gap-3 mr-16 lg:mr-12">
+        <div className="flex flex-col items-end gap-3 mr-14 sm:mr-16 lg:mr-12">
           {/* Delhi India Pill (Matches Mobile Mockup Screen 1) */}
           <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-gold/30 shadow-lg text-xs text-white/90">
             <FiMapPin className="text-gold text-xs" />

@@ -307,7 +307,7 @@ const ChatBot = () => {
         )}
       </AnimatePresence>
 
-      <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
+      <div className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
         {/* Chat Window */}
         <AnimatePresence>
           {isOpen && (
@@ -316,7 +316,7 @@ const ChatBot = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.85, y: 20 }}
               transition={{ type: 'spring', damping: 22, stiffness: 280 }}
-              className="w-[calc(100vw-2rem)] sm:w-[380px] md:w-96 max-w-[calc(100vw-2rem)] sm:max-w-none rounded-2xl overflow-hidden shadow-2xl border border-theme-border flex flex-col max-h-[calc(100dvh-5.5rem)] sm:max-h-[520px]"
+              className="w-[calc(100vw-1.5rem)] sm:w-[380px] md:w-96 max-w-[calc(100vw-1.5rem)] sm:max-w-none rounded-2xl overflow-hidden shadow-2xl border border-theme-border flex flex-col max-h-[calc(100dvh-9.5rem-env(safe-area-inset-bottom))] sm:max-h-[min(520px,calc(100dvh-6rem))]"
               style={{
                 background: 'var(--color-bg-card)',
                 backdropFilter: 'blur(24px)'
@@ -356,7 +356,7 @@ const ChatBot = () => {
               </div>
 
               {/* Messages */}
-              <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-3 space-y-3 min-h-[140px] sm:min-h-[200px]">
+              <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-3 space-y-3 min-h-0">
                 {messages.map((msg, idx) => (
                   <div
                     key={idx}
@@ -438,7 +438,7 @@ const ChatBot = () => {
                     onKeyDown={handleKeyDown}
                     placeholder="Ask about photography..."
                     rows={1}
-                    className="flex-1 bg-transparent text-xs sm:text-sm text-theme-text placeholder-theme-text-sec resize-none outline-none leading-relaxed py-1"
+                    className="flex-1 bg-transparent text-base sm:text-sm text-theme-text placeholder-theme-text-sec resize-none outline-none leading-relaxed py-1"
                     style={{ maxHeight: '80px' }}
                     disabled={isLoading}
                   />

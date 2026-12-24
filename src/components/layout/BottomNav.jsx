@@ -53,9 +53,9 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-4 right-4 z-50 pointer-events-none flex justify-center"
+      className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 sm:left-4 sm:right-4 z-50 pointer-events-none flex justify-center"
     >
-      <div className="pointer-events-auto w-full max-w-sm flex items-center justify-between gap-1 px-2 py-1.5 rounded-full bg-theme-nav/80 backdrop-blur-2xl border border-gold/25 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
+      <div className="pointer-events-auto w-full max-w-sm flex items-center justify-between gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1.5 rounded-full bg-theme-nav/80 backdrop-blur-2xl border border-gold/25 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon
           const isActive = activeTab === item.id
@@ -75,7 +75,7 @@ export default function BottomNav() {
                 }`}
               />
               <span
-                className={`text-[9px] font-sans tracking-wider uppercase mt-0.5 font-semibold transition-colors duration-300 ${
+                className={`text-[8px] min-[360px]:text-[9px] font-sans tracking-normal min-[360px]:tracking-wider uppercase mt-0.5 font-semibold transition-colors duration-300 whitespace-nowrap ${
                   isActive ? 'text-gold font-bold' : 'text-theme-text-sec'
                 }`}
               >

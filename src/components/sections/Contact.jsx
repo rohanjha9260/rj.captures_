@@ -78,7 +78,7 @@ export default function Contact() {
     <section
       id="contact"
       ref={ref}
-      className="relative py-20 w-full md:w-[80%] mx-auto px-6 md:px-0 overflow-hidden"
+      className="relative py-14 sm:py-20 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 overflow-hidden"
     >
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] bg-gold/3 rounded-full blur-3xl pointer-events-none" />
@@ -137,7 +137,7 @@ export default function Contact() {
             onChange={handleChange}
             placeholder="Your Name"
             required
-            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-base sm:text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all"
           />
         </div>
 
@@ -153,7 +153,7 @@ export default function Contact() {
             onChange={handleChange}
             placeholder="Your Email"
             required
-            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-base sm:text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all"
           />
         </div>
 
@@ -168,7 +168,7 @@ export default function Contact() {
             value={formData.subject}
             onChange={handleChange}
             placeholder="Subject"
-            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-base sm:text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all"
           />
         </div>
 
@@ -184,7 +184,7 @@ export default function Contact() {
             onChange={handleChange}
             placeholder="Message"
             required
-            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all resize-none"
+            className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-base sm:text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all resize-none"
           />
         </div>
 

@@ -32,9 +32,9 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative bg-theme-bg-sec pt-12 sm:pt-16 pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:pb-14 px-6 md:px-0 overflow-hidden">
+    <footer className="relative bg-theme-bg-sec pt-12 sm:pt-16 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-14 px-4 sm:px-6 md:px-0 overflow-hidden">
 
-      <div className="w-full md:w-[80%] mx-auto flex flex-col items-center text-center md:block md:text-left">
+      <div className="w-full md:w-[90%] lg:w-[80%] mx-auto flex flex-col items-center text-center md:block md:text-left">
         {/* Main Responsive Container: Centered Stack on Mobile, Balanced 2-Side Grid on PC */}
         <div className="w-full flex flex-col items-center md:grid md:grid-cols-12 md:gap-12 lg:gap-16 md:items-start">
           {/* Brand Lockup & Socials */}

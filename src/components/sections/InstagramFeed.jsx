@@ -128,7 +128,7 @@ export default function InstagramFeed() {
     <section
       id="instagram"
       ref={ref}
-      className="relative py-20 w-full md:w-[80%] mx-auto px-6 md:px-0 overflow-hidden"
+      className="relative py-14 sm:py-20 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 overflow-hidden"
     >
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-gold/3 rounded-full blur-3xl pointer-events-none" />
@@ -159,7 +159,7 @@ export default function InstagramFeed() {
           href={`https://instagram.com/${feedData.profile.username}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-3.5 mt-7 p-2 pr-5 rounded-full bg-theme-card/80 border border-theme-border hover:border-gold/60 hover:bg-gold/10 backdrop-blur-md transition-all duration-300 shadow-sm w-fit"
+          className="group inline-flex items-center gap-2.5 sm:gap-3.5 mt-7 p-2 pr-3.5 sm:pr-5 rounded-full bg-theme-card/80 border border-theme-border hover:border-gold/60 hover:bg-gold/10 backdrop-blur-md transition-all duration-300 shadow-sm w-fit max-w-full"
         >
           <img
             src={feedData.profile.profilePictureUrl}
@@ -184,7 +184,7 @@ export default function InstagramFeed() {
       {/* ── 3x3 Photo Grid (Screen 4: 9 Posts) ── */}
       <div className="lg:col-span-7">
       {loading ? (
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
           {[...Array(9)].map((_, i) => (
             <div
               key={i}
@@ -193,7 +193,7 @@ export default function InstagramFeed() {
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
           {feedData.posts.map((post, index) => {
             const imageUrl =
               post.sizes?.medium?.mediaUrl ||

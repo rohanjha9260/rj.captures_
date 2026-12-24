@@ -129,7 +129,7 @@ export default function PortfolioSection() {
     <section
       id="portfolio"
       ref={ref}
-      className="relative py-20 w-full md:w-[80%] mx-auto px-6 md:px-0 overflow-hidden"
+      className="relative py-14 sm:py-20 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 overflow-hidden"
     >
       {/* Background glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gold/3 rounded-full blur-3xl pointer-events-none" />
@@ -168,7 +168,7 @@ export default function PortfolioSection() {
             {/* Left: Thumbnail + Titles */}
             <div className="flex items-center gap-3.5 sm:gap-5 flex-1 min-w-0 pr-3">
               {/* Thumbnail */}
-              <div className="relative w-20 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden flex-shrink-0 border border-theme-border group-hover:border-gold/40 transition-colors">
+              <div className="relative w-16 h-14 min-[380px]:w-20 min-[380px]:h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden flex-shrink-0 border border-theme-border group-hover:border-gold/40 transition-colors">
                 <img
                   src={cat.thumbnail.replace('.webp', '-thumb.webp')}
                   alt={cat.title}
