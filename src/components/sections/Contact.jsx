@@ -1,7 +1,26 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from '../../hooks/useInView'
-import { FiMail, FiInstagram, FiCheckCircle } from 'react-icons/fi'
+import { FiMail, FiInstagram, FiCheckCircle, FiAlertCircle, FiX, FiBookmark } from 'react-icons/fi'
+
+const SAVED_FRAMES_KEY = 'rj-saved-frames'
+
+function readSavedFrames() {
+  if (typeof window === 'undefined') return []
+  try {
+    const raw = window.localStorage.getItem(SAVED_FRAMES_KEY)
+    const parsed = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+function trackEvent(name, props = {}) {
+  if (typeof window === 'undefined') return
+  window.plausible?.(name, { props })
+  window.gtag?.('event', name, props)
+}
 
 export default function Contact() {
   const { ref, inView } = useInView({
@@ -15,9 +34,46 @@ export default function Contact() {
     subject: '',
     message: '',
   })
+  const [honeypot, setHoneypot] = useState('')
+  const [savedFrames, setSavedFrames] = useState(() => readSavedFrames())
 
   const [status, setStatus] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useEffect(() => {
+    const syncFrames = () => setSavedFrames(readSavedFrames())
+    window.addEventListener('rj-saved-frames-updated', syncFrames)
+    window.addEventListener('storage', syncFrames)
+    return () => {
+      window.removeEventListener('rj-saved-frames-updated', syncFrames)
+      window.removeEventListener('storage', syncFrames)
+    }
+  }, [])
+
+  const removeSavedFrame = (src) => {
+    const next = savedFrames.filter((item) => item.src !== src)
+    setSavedFrames(next)
+    try {
+      window.localStorage.setItem(SAVED_FRAMES_KEY, JSON.stringify(next))
+    } catch {
+      // Ignore storage quota or access errors
+    }
+    window.dispatchEvent(new CustomEvent('rj-saved-frames-updated'))
+    trackEvent('saved_frame_toggle', { action: 'remove' })
+  }
+
+  const attachSavedFramesToMessage = () => {
+    if (savedFrames.length === 0) return
+    const listText = savedFrames
+      .map((item, idx) => `${idx + 1}. ${item.category} — ${item.src.split('/').pop()}`)
+      .join('\n')
+    setFormData((prev) => {
+      const header = 'Referenced Saved Frames:'
+      if (prev.message.includes(header)) return prev
+      const prefix = prev.message.trim() ? `${prev.message.trim()}\n\n` : ''
+      return { ...prev, message: `${prefix}${header}\n${listText}` }
+    })
+  }
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -26,6 +82,8 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (honeypot.trim()) return
+
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus({ type: 'error', message: 'Please complete all required fields.' })
       return
@@ -41,15 +99,27 @@ export default function Contact() {
         type: 'error',
         message: 'Contact form endpoint is not configured. Please contact me directly via email or Instagram.',
       })
+      trackEvent('contact_submit', { status: 'error', reason: 'unconfigured' })
       setIsSubmitting(false)
       return
+    }
+
+    const payload = {
+      ...formData,
+      ...(savedFrames.length > 0
+        ? {
+            savedFrames: savedFrames.map(
+              (item) => `${item.category}: ${item.src.split('/').pop()}`
+            ),
+          }
+        : {}),
     }
 
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       })
 
       if (response.ok) {
@@ -57,18 +127,21 @@ export default function Contact() {
           type: 'success',
           message: 'Thank you! Your message has been sent successfully.',
         })
+        trackEvent('contact_submit', { status: 'success' })
         setFormData({ name: '', email: '', subject: '', message: '' })
       } else {
         setStatus({
           type: 'error',
           message: 'Failed to send message. Please try again or reach out directly.',
         })
+        trackEvent('contact_submit', { status: 'error', reason: 'http' })
       }
     } catch {
       setStatus({
         type: 'error',
         message: 'A network error occurred. Please try again or contact me directly.',
       })
+      trackEvent('contact_submit', { status: 'error', reason: 'network' })
     } finally {
       setIsSubmitting(false)
     }
@@ -114,16 +187,32 @@ export default function Contact() {
       >
         {status && (
           <div
+            role={status.type === 'success' ? 'status' : 'alert'}
             className={`p-4 rounded-xl flex items-center gap-2.5 text-xs sm:text-sm ${
               status.type === 'success'
                 ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-500'
                 : 'bg-red-500/15 border border-red-500/30 text-red-500'
             }`}
           >
-            <FiCheckCircle className="flex-shrink-0 text-base" />
+            {status.type === 'success' ? (
+              <FiCheckCircle className="flex-shrink-0 text-base" />
+            ) : (
+              <FiAlertCircle className="flex-shrink-0 text-base" />
+            )}
             <span>{status.message}</span>
           </div>
         )}
+
+        <input
+          type="text"
+          name="_gotcha"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
 
         <div>
           <label htmlFor="contact-name" className="block text-xs font-semibold text-theme-text uppercase tracking-wider mb-1.5">
@@ -187,6 +276,45 @@ export default function Contact() {
             className="w-full px-4 py-3 rounded-xl bg-theme-card border border-theme-border hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold text-base sm:text-sm text-theme-text placeholder:text-theme-text-sec/60 transition-all resize-none"
           />
         </div>
+
+        {savedFrames.length > 0 && (
+          <div className="p-3.5 rounded-xl bg-theme-card border border-theme-border space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold">
+                <FiBookmark className="w-3.5 h-3.5" />
+                Saved Frames ({savedFrames.length})
+              </span>
+              <button
+                type="button"
+                onClick={attachSavedFramesToMessage}
+                aria-label="Attach saved frames list to message"
+                className="text-[11px] font-semibold text-theme-text hover:text-gold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-1"
+              >
+                Attach to message
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {savedFrames.map((item) => (
+                <span
+                  key={item.src}
+                  className="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-full bg-theme-bg border border-theme-border text-[11px] text-theme-text"
+                >
+                  <span className="max-w-[160px] truncate">
+                    {item.category} · {item.src.split('/').pop()}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => removeSavedFrame(item.src)}
+                    aria-label={`Remove saved frame ${item.src.split('/').pop()}`}
+                    className="p-0.5 rounded-full text-theme-text-sec hover:text-gold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    <FiX className="w-3 h-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Send Button */}
         <button

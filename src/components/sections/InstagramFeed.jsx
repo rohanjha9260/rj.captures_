@@ -13,6 +13,35 @@ const FEED_URL =
   import.meta.env.VITE_INSTAGRAM_FEED_URL ||
   'https://feeds.behold.so/3i4DDvN0aGFLqodOeYlb'
 
+const FEED_CACHE_KEY = 'rj-ig-feed-cache'
+const FEED_TIMEOUT_MS = 6000
+
+function readCachedFeed() {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.localStorage.getItem(FEED_CACHE_KEY)
+    const parsed = raw ? JSON.parse(raw) : null
+    if (parsed && Array.isArray(parsed.posts) && parsed.posts.length > 0 && parsed.profile) {
+      return parsed
+    }
+    return null
+  } catch {
+    return null
+  }
+}
+
+function writeCachedFeed(payload) {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(
+      FEED_CACHE_KEY,
+      JSON.stringify({ ...payload, cachedAt: Date.now() })
+    )
+  } catch {
+    // Ignore storage quota or access errors
+  }
+}
+
 // Fallback high-res portfolio shots to complete the 3x3 (9 items) grid if live feed has fewer
 const FALLBACK_POSTS = [
   {
@@ -58,11 +87,13 @@ export default function InstagramFeed() {
 
   useEffect(() => {
     let isMounted = true
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), FEED_TIMEOUT_MS)
 
     async function fetchFeed() {
       try {
         setLoading(true)
-        const response = await fetch(FEED_URL)
+        const response = await fetch(FEED_URL, { signal: controller.signal })
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         const data = await response.json()
 
@@ -80,7 +111,7 @@ export default function InstagramFeed() {
             fbIdx++
           }
 
-          setFeedData({
+          const nextFeed = {
             profile: {
               username: data.username || 'rj.captures_',
               followersCount: data.followersCount ?? 203,
@@ -89,7 +120,12 @@ export default function InstagramFeed() {
                 'https://cdn2.behold.pictures/V4hMLsNdSxbgQ1nKTfv4sMXMEGR2/17841466497061214/profile.webp',
             },
             posts: combined.slice(0, 9),
-          })
+          }
+
+          setFeedData(nextFeed)
+          if (livePosts.length > 0) {
+            writeCachedFeed(nextFeed)
+          }
           setIsLiveFeed(livePosts.length > 0)
           setLoading(false)
         }
@@ -97,6 +133,22 @@ export default function InstagramFeed() {
         console.warn('Using fallback feed items:', err)
         if (isMounted) {
           setIsLiveFeed(false)
+          const cached = readCachedFeed()
+          if (cached) {
+            setFeedData({
+              profile: {
+                username: cached.profile.username || 'rj.captures_',
+                followersCount: cached.profile.followersCount ?? 203,
+                profilePictureUrl:
+                  cached.profile.profilePictureUrl ||
+                  'https://cdn2.behold.pictures/V4hMLsNdSxbgQ1nKTfv4sMXMEGR2/17841466497061214/profile.webp',
+              },
+              posts: cached.posts.slice(0, 9),
+            })
+            setLoading(false)
+            return
+          }
+
           const fallbackList = []
           let fbIdx = 0
           while (fallbackList.length < 9 && FALLBACK_POSTS.length > 0) {
@@ -114,6 +166,8 @@ export default function InstagramFeed() {
           }))
           setLoading(false)
         }
+      } finally {
+        clearTimeout(timeoutId)
       }
     }
 
@@ -121,6 +175,8 @@ export default function InstagramFeed() {
 
     return () => {
       isMounted = false
+      clearTimeout(timeoutId)
+      controller.abort()
     }
   }, [])
 

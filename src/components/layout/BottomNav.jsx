@@ -22,17 +22,21 @@ export default function BottomNav() {
         scrollTickRef.current = false
         const scrollPosition = window.scrollY + window.innerHeight * 0.35
 
-        for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
-          const item = NAV_ITEMS[i]
+        let currentId = NAV_ITEMS[0].id
+        let maxTop = -Infinity
+
+        for (const item of NAV_ITEMS) {
           const element = document.getElementById(item.id)
           if (element) {
-            const top = element.offsetTop
-            if (scrollPosition >= top) {
-              setActiveTab((prev) => (prev === item.id ? prev : item.id))
-              break
+            const top = element.getBoundingClientRect().top + window.scrollY
+            if (scrollPosition >= top && top >= maxTop) {
+              maxTop = top
+              currentId = item.id
             }
           }
         }
+
+        setActiveTab((prev) => (prev === currentId ? prev : currentId))
       })
     }
 

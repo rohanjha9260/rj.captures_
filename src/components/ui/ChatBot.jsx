@@ -4,14 +4,18 @@ import { FiX, FiSend, FiCamera } from 'react-icons/fi'
 import { HiOutlineChatBubbleLeftRight } from 'react-icons/hi2'
 
 
-const SYSTEM_PROMPT = `You are a concise, knowledgeable photography guide for "RJ Captures" — Rohan Jha's cinematic photography portfolio in Delhi.
+const SYSTEM_PROMPT = `You are a concise, knowledgeable photography guide for "RJ Captures" — Rohan Jha's cinematic photography portfolio based in Delhi, India, with visual stories rooted in Delhi and Mithila (Bihar).
+
+PORTFOLIO CONTEXT:
+• Categories: Nature Photography, Sky & Sunsets, Village Life (Mithila/Bihar heritage), Travel Stories, and Portrait Moments.
+• Prints, licensing & bookings: Never invent prices or availability. Direct visitors to the Contact section (#contact) or Instagram (@rj.captures_) for custom quotes and collaborations.
 
 STRICT RULES:
 1. KEEP IT ULTRA-SHORT & PUNCHY: Maximum 2 to 4 bullet points or 2-3 brief sentences (under 60-80 words total). Never give long essays or textbook explanations.
 2. NEVER use markdown tables (| col |) or heavy headings (###).
 3. Use simple bullet points (•) and bold text (**key setting**) for quick readability on mobile.
-4. Provide direct, practical camera settings (aperture, shutter speed, ISO) and photography tips (nature, portrait, sky, street).
-5. Warm, friendly, and helpful tone.`
+4. Provide direct, practical camera settings (aperture, shutter speed, ISO) and composition tips.
+5. Stay grounded to photography and RJ Captures. Warm, friendly, and helpful tone.`
 
 const QUICK_QUESTIONS = [
   '📷 Nature camera settings?',
@@ -196,7 +200,7 @@ const ChatBot = () => {
   ])
   const [inputText, setInputText] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const [hasUnread, setHasUnread] = useState(false)
+  const hasUnread = !isOpen && messages.length > 1
 
   const messagesEndRef = useRef(null)
   const inputRef = useRef(null)
@@ -205,15 +209,8 @@ const ChatBot = () => {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
       inputRef.current?.focus()
-      setHasUnread(false)
     }
   }, [isOpen, messages])
-
-  useEffect(() => {
-    if (!isOpen && messages.length > 1) {
-      setHasUnread(true)
-    }
-  }, [messages, isOpen])
 
   const sendMessage = async (text) => {
     const userText = text || inputText.trim()
@@ -227,7 +224,15 @@ const ChatBot = () => {
     try {
       const apiKey = import.meta.env.VITE_GROQ_API_KEY
       if (!apiKey) {
-        throw new Error('Groq API key is missing. Please set VITE_GROQ_API_KEY in your .env file.')
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content:
+              'The AI photography guide is temporarily unavailable. For shoots, prints, or photography questions, please reach out via the **Contact** section or Instagram **@rj.captures_**.',
+          },
+        ])
+        return
       }
       
       const history = [
@@ -257,6 +262,18 @@ const ChatBot = () => {
         }),
       })
 
+      if (response.status === 429) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content:
+              'Too many requests right now. Please wait a moment and try again, or message **@rj.captures_** on Instagram.',
+          },
+        ])
+        return
+      }
+
       const data = await response.json()
 
       if (!response.ok) {
@@ -276,7 +293,8 @@ const ChatBot = () => {
         ...prev,
         {
           role: 'assistant',
-          content: `⚠️ ${err.message || 'Something went wrong. Please try again.'}`,
+          content:
+            'Sorry, I had trouble connecting right now. Please try again in a moment or reach out via the **Contact** section.',
         },
       ])
     } finally {

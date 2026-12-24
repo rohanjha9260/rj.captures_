@@ -46,6 +46,8 @@ export default function Navbar({ isScrolled }) {
       setIsInstalled(true)
       setDeferredPrompt(null)
       setShowInstallGuide(false)
+      window.plausible?.('pwa_installed')
+      window.gtag?.('event', 'pwa_installed')
     }
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
@@ -131,6 +133,8 @@ export default function Navbar({ isScrolled }) {
     setIsSettingsOpen(false)
     setIsOpen(false)
     if (deferredPrompt) {
+      window.plausible?.('pwa_install_prompt', { props: { mode: 'native' } })
+      window.gtag?.('event', 'pwa_install_prompt', { mode: 'native' })
       deferredPrompt.prompt()
       const { outcome } = await deferredPrompt.userChoice
       if (outcome === 'accepted') {
@@ -139,6 +143,8 @@ export default function Navbar({ isScrolled }) {
       setDeferredPrompt(null)
       return
     }
+    window.plausible?.('pwa_install_prompt', { props: { mode: 'guide' } })
+    window.gtag?.('event', 'pwa_install_prompt', { mode: 'guide' })
     setShowInstallGuide(true)
   }
 
