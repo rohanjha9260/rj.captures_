@@ -399,20 +399,15 @@ const ChatBot = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: 'spring', damping: 24, stiffness: 300 }}
-            className="fixed z-[70] left-4 right-4 mx-auto max-w-md sm:mx-0 sm:left-auto sm:right-6 sm:bottom-24 sm:w-[380px] md:w-96 rounded-2xl overflow-hidden shadow-2xl border border-theme-border flex flex-col sm:max-h-[min(520px,calc(100dvh-7.5rem))]"
+            className="fixed z-[70] left-2 right-2 mx-auto max-w-md sm:mx-0 sm:left-auto sm:right-6 sm:bottom-24 sm:w-[380px] md:w-96 rounded-2xl overflow-hidden shadow-2xl border border-theme-border flex flex-col sm:h-[min(520px,calc(100dvh-7.5rem))]"
             style={{
               background: 'var(--color-bg-card)',
               backdropFilter: 'blur(24px)',
               ...(mobileViewport
-                ? (() => {
-                    const cardHeight = Math.min(500, Math.max(260, mobileViewport.height - 32))
-                    const cardTop =
-                      mobileViewport.top + Math.max(16, (mobileViewport.height - cardHeight) / 2)
-                    return {
-                      top: `${cardTop}px`,
-                      height: `${cardHeight}px`,
-                    }
-                  })()
+                ? {
+                    top: `${mobileViewport.top + 8}px`,
+                    height: `${Math.max(220, mobileViewport.height - 16)}px`,
+                  }
                 : {}),
             }}
           >
@@ -537,13 +532,18 @@ const ChatBot = () => {
                   onKeyDown={handleKeyDown}
                   placeholder="Ask about photography..."
                   rows={1}
+                  enterKeyHint="send"
                   className="flex-1 bg-transparent text-base sm:text-sm text-theme-text placeholder-theme-text-sec resize-none outline-none leading-relaxed py-1"
                   style={{ maxHeight: '80px' }}
-                  disabled={isLoading}
                 />
                 <button
                   type="button"
-                  onClick={() => sendMessage()}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onPointerDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    sendMessage()
+                    inputRef.current?.focus({ preventScroll: true })
+                  }}
                   disabled={!inputText.trim() || isLoading}
                   className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed hover:scale-110 mb-0.5 cursor-pointer"
                   style={{
