@@ -198,9 +198,9 @@ export default function Hero() {
       </div>
 
       {/* ── Layer 4: Bottom Section (Delhi India Pill & Socials on Right) ── */}
-      <div className="relative z-10 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-8 flex items-end justify-end">
+      <div className="relative z-10 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 pb-[calc(9rem+env(safe-area-inset-bottom))] md:pb-8 flex items-end justify-end">
         {/* Location Pill & Socials */}
-        <div className="flex flex-col items-end gap-3 mr-14 sm:mr-16 lg:mr-12">
+        <div className="flex flex-col items-end gap-3">
           {/* Delhi India Pill (Matches Mobile Mockup Screen 1) */}
           <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-gold/30 shadow-lg text-xs text-white/90">
             <FiMapPin className="text-gold text-xs" />
