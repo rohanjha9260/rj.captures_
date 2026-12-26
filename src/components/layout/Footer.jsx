@@ -1,11 +1,14 @@
 import React from 'react'
-import { FiInstagram, FiYoutube, FiTwitter, FiFacebook } from 'react-icons/fi'
+import { FiInstagram, FiYoutube, FiMail } from 'react-icons/fi'
+import { FaFacebookF, FaPinterestP, FaFlag } from 'react-icons/fa'
 
 const SOCIALS = [
-  { icon: FiInstagram, url: 'https://instagram.com/rj.captures_', name: 'Instagram' },
-  { icon: FiYoutube, url: 'https://youtube.com/@rohanjha9260?si=uY4cwqZbCVowMrln', name: 'YouTube' },
-  { icon: FiTwitter, url: 'https://x.com/rjcaptures_', name: 'Twitter' },
-  { icon: FiFacebook, url: 'https://www.facebook.com/profile.php?id=61574357384042', name: 'Facebook' },
+  { icon: FiInstagram, url: 'https://www.instagram.com/rj.captures_/', name: 'Instagram', external: true },
+  { icon: FiYoutube, url: 'https://www.youtube.com/@rohanjha9260', name: 'YouTube', external: true },
+  { icon: FaPinterestP, url: 'https://pin.it/ChesusyZS', name: 'Pinterest', external: true },
+  { icon: FaFlag, url: 'https://www.facebook.com/share/1AKTfYzjN3/', name: 'Facebook Page', external: true },
+  { icon: FaFacebookF, url: 'https://www.facebook.com/profile.php?id=61574357384042', name: 'Facebook', external: true },
+  { icon: FiMail, url: 'mailto:rjcaptures.photography@gmail.com', name: 'Email', external: false },
 ]
 
 const QUICK_LINKS = [
@@ -70,11 +73,12 @@ export default function Footer() {
                   <a
                     key={social.name}
                     href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(social.external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
                     aria-label={`Visit RJ Captures on ${social.name}`}
                     className={`py-1.5 text-theme-text-sec hover:text-gold transition-colors duration-200 flex items-center justify-center ${
-                      idx === 0 ? 'pr-4 sm:pr-5 pl-4 sm:pl-5 md:pl-0' : 'px-4 sm:px-5'
+                      idx === 0 ? 'pr-3 sm:pr-4 pl-3 sm:pl-4 md:pl-0' : 'px-3 sm:px-4'
                     }`}
                   >
                     <Icon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />

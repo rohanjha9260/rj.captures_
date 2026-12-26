@@ -300,11 +300,11 @@ export default function Navbar({ isScrolled }) {
   return (
     <>
       <nav
-        className={`floating-nav fixed top-0 left-0 right-0 transition-all duration-500 ${
+        className={`floating-nav fixed top-0 left-0 right-0 transition-[background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isOpen ? 'z-[70]' : 'z-50'
         } ${
           isScrolled && !isOpen
-            ? 'scrolled bg-theme-nav backdrop-blur-xl border-b border-theme-border shadow-lg'
+            ? 'scrolled bg-theme-nav backdrop-blur-md border-b border-theme-border shadow-lg'
             : 'bg-transparent'
         }`}
       >
@@ -502,7 +502,7 @@ export default function Navbar({ isScrolled }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-theme-bg/98 backdrop-blur-2xl"
+              className="absolute inset-0 bg-theme-bg/98 backdrop-blur-md"
               onClick={() => setIsOpen(false)}
             />
 

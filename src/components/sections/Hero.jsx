@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   FiInstagram,
   FiYoutube,
-  FiLinkedin,
-  FiGithub,
+  FiMail,
   FiMapPin,
 } from 'react-icons/fi'
+import { FaFacebookF, FaPinterestP, FaFlag } from 'react-icons/fa'
 
 // 5 curated cinematic wallpapers matching the luxury aesthetic in the design
 const SLIDES = [
@@ -41,22 +41,38 @@ const SOCIAL_LINKS = [
   {
     name: 'Instagram',
     icon: FiInstagram,
-    url: 'https://instagram.com/rj.captures_',
+    url: 'https://www.instagram.com/rj.captures_/',
+    external: true,
   },
   {
     name: 'YouTube',
     icon: FiYoutube,
-    url: 'https://youtube.com/@rohanjha9260?si=uY4cwqZbCVowMrln',
+    url: 'https://www.youtube.com/@rohanjha9260',
+    external: true,
   },
   {
-    name: 'LinkedIn',
-    icon: FiLinkedin,
-    url: 'https://www.linkedin.com/in/rohan-jha-027581290',
+    name: 'Pinterest',
+    icon: FaPinterestP,
+    url: 'https://pin.it/ChesusyZS',
+    external: true,
   },
   {
-    name: 'GitHub',
-    icon: FiGithub,
-    url: 'https://github.com/RohanJha-dev',
+    name: 'Facebook Page',
+    icon: FaFlag,
+    url: 'https://www.facebook.com/share/1AKTfYzjN3/',
+    external: true,
+  },
+  {
+    name: 'Facebook',
+    icon: FaFacebookF,
+    url: 'https://www.facebook.com/profile.php?id=61574357384042',
+    external: true,
+  },
+  {
+    name: 'Email',
+    icon: FiMail,
+    url: 'mailto:rjcaptures.photography@gmail.com',
+    external: false,
   },
 ]
 
@@ -217,9 +233,11 @@ export default function Hero() {
                 <a
                   key={item.name}
                   href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(item.external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
                   title={item.name}
+                  aria-label={item.name}
                   className="hover:text-gold hover:scale-115 active:scale-95 transition-all duration-300 p-1"
                 >
                   <Icon className="w-4 h-4" />

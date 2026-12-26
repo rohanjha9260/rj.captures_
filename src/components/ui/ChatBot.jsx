@@ -398,11 +398,12 @@ const ChatBot = () => {
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
-            transition={{ type: 'spring', damping: 24, stiffness: 300 }}
-            className="fixed z-[70] left-3 right-3 mx-auto max-w-md sm:mx-0 sm:left-auto sm:right-6 sm:bottom-24 sm:w-[380px] md:w-96 rounded-2xl overflow-hidden shadow-2xl border border-theme-border flex flex-col sm:h-[min(520px,calc(100dvh-7.5rem))]"
+            transition={{ type: 'spring', damping: 28, stiffness: 360, mass: 0.9 }}
+            className="fixed z-[70] left-3 right-3 mx-auto max-w-md sm:mx-0 sm:left-auto sm:right-6 sm:bottom-24 sm:w-[380px] md:w-96 rounded-2xl overflow-hidden shadow-2xl border border-theme-border flex flex-col sm:h-[min(520px,calc(100dvh-7.5rem))] transform-gpu"
             style={{
               background: 'var(--color-bg-card)',
-              backdropFilter: 'blur(24px)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
               ...(mobileViewport
                 ? (() => {
                     const cardHeight = Math.min(460, Math.max(220, mobileViewport.height - 24))
