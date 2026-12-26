@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { FiMail, FiInstagram, FiYoutube, FiArrowUpRight } from 'react-icons/fi'
-import { FaFacebookF, FaPinterestP, FaFlag } from 'react-icons/fa'
+import { FiInstagram, FiYoutube, FiArrowUpRight } from 'react-icons/fi'
+import { FaFacebookF, FaPinterestP, FaFlag, FaFlickr } from 'react-icons/fa'
 import { useInView } from '../../hooks/useInView'
 
 const SOCIAL_PROFILES = [
@@ -51,13 +51,13 @@ const SOCIAL_PROFILES = [
     external: true,
   },
   {
-    name: 'Email',
-    handle: 'rjcaptures.photography@gmail.com',
-    description: 'Bookings, prints & collaborations',
-    cta: 'Send Email',
-    href: 'mailto:rjcaptures.photography@gmail.com',
-    icon: FiMail,
-    external: false,
+    name: 'Flickr',
+    handle: 'RJ Captures Gallery',
+    description: 'High-resolution photo archive',
+    cta: 'View Photos',
+    href: 'https://www.flickr.com/people/205114989@N07/',
+    icon: FaFlickr,
+    external: true,
   },
 ]
 
@@ -92,7 +92,7 @@ export default function SocialProfiles() {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
         {SOCIAL_PROFILES.map((profile, index) => {
           const Icon = profile.icon
           return (
@@ -106,32 +106,32 @@ export default function SocialProfiles() {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.06 }}
-              className="group relative flex flex-col justify-between p-3.5 sm:p-6 rounded-2xl bg-theme-card border border-theme-border hover:border-gold/60 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold shadow-sm hover:shadow-gold-sm transition-all duration-300 cursor-pointer min-w-0"
+              className="group relative flex flex-col justify-between p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-theme-card border border-theme-border hover:border-gold/60 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold shadow-sm hover:shadow-gold-sm transition-[transform,border-color,box-shadow] duration-300 cursor-pointer min-w-0"
             >
               <div>
-                <div className="flex items-start justify-between gap-2 mb-3 sm:mb-4">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-black group-hover:scale-105 transition-all duration-300 flex-shrink-0">
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                <div className="flex items-start justify-between gap-2 mb-2 sm:mb-3.5">
+                  <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-black group-hover:scale-105 transition-[transform,background-color,color] duration-300 flex-shrink-0">
+                    <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                   </div>
-                  <FiArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 text-theme-text-sec group-hover:text-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 flex-shrink-0" />
+                  <FiArrowUpRight className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-theme-text-sec group-hover:text-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[transform,color] duration-300 flex-shrink-0" />
                 </div>
 
-                <h3 className="font-playfair text-base sm:text-xl font-bold text-theme-text group-hover:text-gold transition-colors leading-snug">
+                <h3 className="font-playfair text-sm sm:text-lg font-bold text-theme-text group-hover:text-gold transition-colors leading-tight">
                   {profile.name}
                 </h3>
-                <p className="text-[11px] sm:text-sm font-medium text-theme-text mt-0.5 sm:mt-1 truncate">
+                <p className="text-[10px] sm:text-xs font-medium text-theme-text mt-0.5 truncate">
                   {profile.handle}
                 </p>
-                <p className="text-[11px] sm:text-sm text-theme-text-sec font-light mt-1 sm:mt-1.5 leading-snug sm:leading-relaxed line-clamp-2">
+                <p className="hidden sm:block text-xs text-theme-text-sec font-light mt-1.5 leading-relaxed line-clamp-2">
                   {profile.description}
                 </p>
               </div>
 
-              <div className="mt-3.5 sm:mt-5 pt-2.5 sm:pt-3.5 border-t border-theme-border flex items-center justify-between gap-1">
-                <span className="text-[10px] sm:text-xs font-semibold tracking-[0.12em] sm:tracking-[0.18em] uppercase text-gold truncate">
+              <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-theme-border flex items-center justify-between gap-1">
+                <span className="text-[9px] sm:text-xs font-semibold tracking-[0.12em] sm:tracking-[0.18em] uppercase text-gold truncate">
                   {profile.cta}
                 </span>
-                <span className="text-gold text-xs sm:text-sm font-sans transition-transform duration-300 group-hover:translate-x-1 flex-shrink-0">
+                <span className="text-gold text-[11px] sm:text-sm font-sans transition-transform duration-300 group-hover:translate-x-1 flex-shrink-0">
                   →
                 </span>
               </div>

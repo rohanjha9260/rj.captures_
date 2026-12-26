@@ -255,54 +255,128 @@ export default function PortfolioSection() {
         )}
       </motion.div>
 
-      {/* ── Category List (Borderless & Cinematic layout) ── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6">
-        {CATEGORIES.map((cat, index) => (
-          <motion.button
-            key={cat.id}
-            type="button"
-            aria-label={`Open ${cat.title} photo gallery`}
-            initial={{ opacity: 0, y: 25 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
-            onClick={(e) => openCategory(cat, e)}
-            className="w-full h-full text-left group relative flex items-center justify-between py-4 px-2 sm:px-3 rounded-xl border-b border-theme-border hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-all duration-300 cursor-pointer bg-transparent hover:bg-theme-card/50"
-          >
-            {/* Left: Thumbnail + Titles */}
-            <div className="flex items-center gap-3.5 sm:gap-5 flex-1 min-w-0 pr-3">
-              {/* Thumbnail */}
-              <div className="relative w-16 h-14 min-[380px]:w-20 min-[380px]:h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden flex-shrink-0 border border-theme-border group-hover:border-gold/40 transition-colors">
-                <img
-                  src={cat.thumbnail.replace('.webp', '-thumb.webp')}
-                  alt={cat.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  loading="lazy"
-                  decoding="async"
-                />
+      {/* ── Animated Frosted-Glass Folder Grid (Adapted from Figma) ── */}
+      <div className="mb-6 flex items-center justify-between">
+        <span className="text-sm sm:text-base font-medium text-theme-text-sec tracking-wide">
+          Collections
+        </span>
+        <span className="text-xs text-theme-text-sec/80 tabular-nums">
+          {CATEGORIES.length} albums
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-12 pt-4">
+        {CATEGORIES.map((cat, index) => {
+          const previewImages = cat.images.slice(0, 4)
+          const fanClasses = [
+            'translate-x-[-16px] translate-y-[12px] -rotate-[4deg] scale-[0.88] group-hover:translate-x-[-48px] group-hover:translate-y-[-36px] group-hover:-rotate-[18deg] group-hover:scale-100 group-focus-visible:translate-x-[-48px] group-focus-visible:translate-y-[-36px] group-focus-visible:-rotate-[18deg] group-focus-visible:scale-100',
+            'translate-x-[-6px] translate-y-[8px] rotate-[1.5deg] scale-[0.9] group-hover:translate-x-[-16px] group-hover:translate-y-[-48px] group-hover:-rotate-[3deg] group-hover:scale-[1.03] group-focus-visible:translate-x-[-16px] group-focus-visible:translate-y-[-48px] group-focus-visible:-rotate-[3deg] group-focus-visible:scale-[1.03]',
+            'translate-x-[8px] translate-y-[10px] rotate-[3deg] scale-[0.9] group-hover:translate-x-[18px] group-hover:translate-y-[-42px] group-hover:rotate-[11deg] group-hover:scale-100 group-focus-visible:translate-x-[18px] group-focus-visible:translate-y-[-42px] group-focus-visible:rotate-[11deg] group-focus-visible:scale-100',
+            'translate-x-[18px] translate-y-[14px] rotate-[5deg] scale-[0.88] group-hover:translate-x-[48px] group-hover:translate-y-[-28px] group-hover:rotate-[17deg] group-hover:scale-100 group-focus-visible:translate-x-[48px] group-focus-visible:translate-y-[-28px] group-focus-visible:rotate-[17deg] group-focus-visible:scale-100',
+          ]
+
+          return (
+            <motion.button
+              key={cat.id}
+              type="button"
+              aria-label={`Open ${cat.title} photo gallery`}
+              initial={{ opacity: 0, y: 18 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.45, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => openCategory(cat, e)}
+              className="group relative flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-2xl pt-8 sm:pt-12 pb-2 cursor-pointer"
+            >
+              {/* Folder Stage */}
+              <div className="relative w-full max-w-[200px] sm:max-w-[240px] aspect-[271/201] mx-auto">
+                {/* Soft Contact Shadow */}
+                <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-[74%] h-4 rounded-full bg-black/30 blur-md pointer-events-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-110" />
+
+                {/* Back Card Layer (Full-Bleed Image Fill, Clean Rounded Shape) */}
+                <div className="absolute inset-0 rounded-[18px] sm:rounded-[22px] border border-gold/35 shadow-md overflow-hidden bg-black">
+                  <img
+                    src={cat.thumbnail.replace('.webp', '-thumb.webp')}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover select-none scale-105 brightness-75"
+                  />
+                  <div className="absolute inset-0 bg-black/30 pointer-events-none" />
+                </div>
+
+                {/* Fanning Polaroid Previews */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  {previewImages.map((img, pIdx) => (
+                    <div
+                      key={`${cat.id}-preview-${pIdx}`}
+                      className={`absolute w-[42%] aspect-[106/119] bg-[#fffaf0] p-[5px] sm:p-[7px] rounded-[12px] sm:rounded-[14px] border border-gold/40 shadow-[0_6px_18px_rgba(0,0,0,0.3)] transform-gpu will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        fanClasses[pIdx % fanClasses.length]
+                      }`}
+                      style={{ zIndex: pIdx + 1 }}
+                    >
+                      <div className="w-full h-full rounded-[8px] sm:rounded-[10px] overflow-hidden bg-black/10">
+                        <img
+                          src={img.replace('.webp', '-thumb.webp')}
+                          alt=""
+                          aria-hidden="true"
+                          draggable={false}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover select-none"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Front Card Flap (Full-Bleed Image Fill, No Cutout) */}
+                <div className="absolute inset-0 z-20 rounded-[18px] sm:rounded-[22px] border border-gold/45 shadow-[0_8px_24px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,243,196,0.4)] overflow-hidden transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-1 origin-bottom bg-black">
+                  {/* Full-Bleed Folder Cover Image */}
+                  <img
+                    src={cat.thumbnail.replace('.webp', '-thumb.webp')}
+                    alt={`${cat.title} cover preview`}
+                    draggable={false}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  />
+
+                  {/* Subtle Golden Tint & Readability Scrim */}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        'linear-gradient(160deg, rgba(212,175,55,0.22) 0%, rgba(10,8,4,0.16) 45%, rgba(10,8,4,0.58) 100%)',
+                    }}
+                  />
+
+                  {/* Category Num & Location */}
+                  <span className="absolute top-3 left-3.5 font-playfair text-[11px] sm:text-xs font-bold tracking-[0.2em] !text-[#FFF4DF] drop-shadow">
+                    {cat.num}
+                  </span>
+                  <span className="absolute top-3 right-3.5 text-[9px] sm:text-[11px] font-semibold tracking-wider uppercase !text-[#FFF4DF]/90 truncate max-w-[50%] drop-shadow">
+                    {cat.location.split(',')[0]}
+                  </span>
+
+                  {/* Subtle Gold Folder Emboss Lines */}
+                  <div className="absolute inset-x-[15%] bottom-[14%] h-[1.5px] rounded-full bg-gold/60 shadow-sm" />
+                  <div className="absolute inset-x-[15%] bottom-[8%] h-[1.5px] rounded-full bg-gold/45 shadow-sm" />
+                </div>
               </div>
 
-              {/* Text Info */}
-              <div className="flex-1 min-w-0">
-                <span className="font-inter text-gold text-xs sm:text-sm font-semibold tracking-wider block">
-                  {cat.num}
-                </span>
-                <h3 className="font-playfair text-base sm:text-xl font-bold text-theme-text group-hover:text-gold transition-colors truncate">
-                  {cat.title}
+              {/* Label & Photo Count Pill (Matches Figma Final Output) */}
+              <div className="mt-4 sm:mt-5 flex flex-col items-center gap-1.5 sm:gap-2">
+                <h3 className="font-playfair text-base sm:text-xl font-bold text-theme-text group-hover:text-gold transition-colors leading-tight">
+                  {cat.title.replace(' Photography', '')}
                 </h3>
-                <p className="text-xs sm:text-sm text-theme-text-sec line-clamp-1 mt-0.5 font-light">
-                  {cat.description}
-                </p>
+                <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-theme-card border border-theme-border group-hover:border-gold/50 text-[11px] sm:text-xs font-medium text-theme-text group-hover:text-gold tabular-nums shadow-sm transition-colors">
+                  {cat.images.length} Photos
+                </span>
               </div>
-            </div>
-
-            {/* Right: Circular Arrow Action */}
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-gold/40 group-hover:border-gold group-hover:bg-gold flex items-center justify-center text-gold group-hover:text-black transition-all duration-300 flex-shrink-0 shadow-sm">
-              <span className="text-base sm:text-lg font-bold font-sans transition-transform group-hover:translate-x-0.5">
-                →
-              </span>
-            </div>
-          </motion.button>
-        ))}
+            </motion.button>
+          )
+        })}
       </div>
 
       {/* ── Step 1: Category Photos Arrangement Gallery Overlay ── */}
@@ -316,7 +390,7 @@ export default function PortfolioSection() {
             role="dialog"
             aria-modal="true"
             aria-label={`${selectedCategory.title} Photo Gallery`}
-            className="fixed inset-0 z-[99999] bg-black/95 backdrop-blur-2xl overflow-y-auto flex flex-col"
+            className="fixed inset-0 z-[99999] bg-black/95 backdrop-blur-md overflow-y-auto flex flex-col"
           >
             {/* Sticky Top Bar */}
             <div className="sticky top-0 z-30 bg-black/85 backdrop-blur-xl border-b border-white/10 px-4 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between shadow-lg">
@@ -346,35 +420,37 @@ export default function PortfolioSection() {
 
             {/* Gallery Arrangement Body */}
             <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-10 pb-[calc(6rem+env(safe-area-inset-bottom))]">
-              {/* Category Subtitle */}
-              <div className="mb-6 sm:mb-8 text-center max-w-2xl mx-auto">
-                <p className="text-xs sm:text-sm !text-white/70 font-light leading-relaxed mb-1.5">
-                  {selectedCategory.description}
-                </p>
-                <span className="text-[11px] !text-gold/80 tracking-wide font-sans block">
-                  Tap any photograph to open in fullscreen lightbox
-                </span>
+              {/* Group Label (Adapted from Figma Story Gallery Header) */}
+              <div className="mb-4 sm:mb-6 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="text-base sm:text-lg font-normal !text-[#B5A58C] block">
+                    {selectedCategory.location}
+                  </span>
+                  <p className="text-xs sm:text-sm !text-white/65 font-light mt-0.5">
+                    {selectedCategory.description}
+                  </p>
+                </div>
                 {savedFrames.length > 0 && (
                   <button
                     type="button"
                     onClick={goToContactWithSaved}
                     aria-label={`Attach ${savedFrames.length} saved frames to inquiry`}
-                    className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-[11px] font-semibold !text-gold hover:bg-gold hover:!text-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-[11px] font-semibold !text-gold hover:bg-gold hover:!text-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
                   >
                     <FiBookmark className="w-3 h-3 fill-current" />
-                    <span>{savedFrames.length} Saved → Attach to Inquiry</span>
+                    <span>{savedFrames.length} Saved → Attach</span>
                   </button>
                 )}
               </div>
 
-              {/* Photos Grid Arrangement */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+              {/* 2-Column Mobile / 3-4 Column Desktop Landscape Photo Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
                 {selectedCategory.images.map((img, idx) => {
                   const saved = isFrameSaved(img)
                   return (
                     <div
                       key={`${selectedCategory.id}-${idx}`}
-                      className="group relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 hover:border-gold/60 bg-theme-card/50 transition-all duration-300 shadow-md hover:shadow-gold-sm"
+                      className="group relative aspect-[163.5/105] rounded-[8px] sm:rounded-xl overflow-hidden border border-white/10 hover:border-gold/60 bg-black shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-[border-color,box-shadow] duration-300"
                     >
                       <motion.button
                         type="button"

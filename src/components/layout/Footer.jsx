@@ -1,6 +1,6 @@
 import React from 'react'
-import { FiInstagram, FiYoutube, FiMail } from 'react-icons/fi'
-import { FaFacebookF, FaPinterestP, FaFlag } from 'react-icons/fa'
+import { FiInstagram, FiYoutube } from 'react-icons/fi'
+import { FaFacebookF, FaPinterestP, FaFlag, FaFlickr } from 'react-icons/fa'
 
 const SOCIALS = [
   { icon: FiInstagram, url: 'https://www.instagram.com/rj.captures_/', name: 'Instagram', external: true },
@@ -8,7 +8,7 @@ const SOCIALS = [
   { icon: FaPinterestP, url: 'https://pin.it/ChesusyZS', name: 'Pinterest', external: true },
   { icon: FaFlag, url: 'https://www.facebook.com/share/1AKTfYzjN3/', name: 'Facebook Page', external: true },
   { icon: FaFacebookF, url: 'https://www.facebook.com/profile.php?id=61574357384042', name: 'Facebook', external: true },
-  { icon: FiMail, url: 'mailto:rjcaptures.photography@gmail.com', name: 'Email', external: false },
+  { icon: FaFlickr, url: 'https://www.flickr.com/people/205114989@N07/', name: 'Flickr', external: true },
 ]
 
 const QUICK_LINKS = [

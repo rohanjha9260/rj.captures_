@@ -9,6 +9,8 @@ import {
   FiCamera,
   FiPlay,
   FiX,
+  FiGrid,
+  FiPlus,
 } from 'react-icons/fi'
 
 const STATS = [
@@ -116,10 +118,89 @@ export default function About() {
       {/* ── Background Subtle Glow ── */}
       <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(212,175,55,0.07)_0%,transparent_70%)] rounded-full pointer-events-none" />
 
+      {/* ── Mobile Profile Card (Glass Portrait Layout) ── */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="sm:hidden relative w-full max-w-sm mx-auto aspect-[3/4.2] rounded-[2rem] overflow-hidden border border-white/15 bg-black shadow-2xl mb-10"
+      >
+        <img
+          src="/images/profile.webp"
+          alt="Rohan Jha — Photographer"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_15%]"
+        />
+
+        {/* Progressive Frosted Blur Fade */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-[55%] pointer-events-none"
+          style={{
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            maskImage: 'linear-gradient(to top, black 0%, black 42%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to top, black 0%, black 42%, transparent 100%)',
+          }}
+        />
+
+        {/* Contrast Gradient Scrim */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(10,10,12,0.92) 0%, rgba(10,10,12,0.62) 34%, transparent 62%)',
+          }}
+        />
+
+        {/* Bottom Overlay Content */}
+        <div className="absolute inset-x-0 bottom-0 p-6 z-10 text-left">
+          <div className="flex items-center gap-2">
+            <h2 className="font-playfair text-[1.75rem] font-bold tracking-tight leading-none !text-white">
+              Rohan Jha
+            </h2>
+            <svg
+              aria-label="Verified photographer"
+              className="w-5 h-5 flex-shrink-0 text-white"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 2l2.4 2.1 3.1-.3.9 3 2.7 1.6-.7 3.1 1.6 2.7-2.2 2.2.3 3.1-3 .9-1.6 2.7-3.1-.7-2.7 1.6-2.2-2.2-3.1.3-.9-3-2.7-1.6.7-3.1L2 12l2.2-2.2-.3-3.1 3-.9 1.6-2.7 3.1.7L12 2zm-1.1 13.4l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z" />
+            </svg>
+          </div>
+
+          <p className="text-[13.5px] !text-white/85 leading-relaxed font-normal mt-2.5">
+            Cinematic photographer capturing nature, skies, and village life from Delhi, India.
+          </p>
+
+          <div className="mt-5 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-4 !text-white/90 text-sm font-medium tabular-nums">
+              <span className="inline-flex items-center gap-1.5">
+                <FiCamera className="w-4 h-4 !text-white/75" />
+                <span>200+</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FiGrid className="w-4 h-4 !text-white/75" />
+                <span>5+</span>
+              </span>
+            </div>
+
+            <a
+              href="https://www.instagram.com/rj.captures_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow RJ Captures on Instagram"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-black text-sm font-semibold shadow-lg hover:bg-gold active:scale-95 transition-transform transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <span>Follow</span>
+              <FiPlus className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </motion.div>
+
       {/* ══════════════════════════════════════════════════════════════════
-          1. TOP HERO: BIO (LEFT) + PHOTOGRAPHER PHOTO (RIGHT BLENDED)
+          1. TOP HERO (TABLET / DESKTOP): BIO (LEFT) + PHOTOGRAPHER PHOTO (RIGHT BLENDED)
           ══════════════════════════════════════════════════════════════════ */}
-      <div className="relative min-h-[420px] sm:min-h-[480px] flex items-center justify-between overflow-hidden -mx-4 px-4 sm:mx-0 sm:px-0 sm:rounded-3xl bg-theme-bg-sec sm:border sm:border-theme-border mb-10 sm:mb-16">
+      <div className="hidden sm:flex relative min-h-[480px] items-center justify-between overflow-hidden rounded-3xl bg-theme-bg-sec border border-theme-border mb-16">
         {/* ── Photographer Photo (Full Screen Width on Mobile, Right Half on Desktop) ── */}
         <div className="absolute inset-0 sm:inset-auto sm:right-0 sm:top-0 sm:bottom-0 w-full sm:w-1/2 pointer-events-none z-0">
           <img
