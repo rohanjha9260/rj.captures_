@@ -1,10 +1,11 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion'
 import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
 import PortfolioSection from './components/sections/PortfolioSection'
 import About from './components/sections/About'
 import InstagramFeed from './components/sections/InstagramFeed'
+import SocialProfiles from './components/sections/SocialProfiles'
 import Contact from './components/sections/Contact'
 import Footer from './components/layout/Footer'
 import BottomNav from './components/layout/BottomNav'
@@ -68,7 +69,10 @@ function App() {
   }, [isLoading])
 
   return (
-    <>
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+    >
       {/* Loading Screen */}
       <AnimatePresence>
         {isLoading && (
@@ -107,6 +111,9 @@ function App() {
         {/* ── 4. INSTAGRAM / FEED PAGE (Journey / Moments on Feed) ── */}
         <InstagramFeed />
 
+        {/* ── Social Profiles Section ── */}
+        <SocialProfiles />
+
         {/* ── 5. CONTACT PAGE (Get in Touch / Let's Connect Form & Direct Reach) ── */}
         <Contact />
 
@@ -124,7 +131,7 @@ function App() {
           {shouldMountChatBot && <ChatBot />}
         </Suspense>
       </div>
-    </>
+    </MotionConfig>
   )
 }
 

@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   FiInstagram,
   FiYoutube,
-  FiLinkedin,
-  FiGithub,
+  FiMail,
   FiMapPin,
 } from 'react-icons/fi'
+import { FaFacebookF, FaPinterestP, FaFlag } from 'react-icons/fa'
 
 // 5 curated cinematic wallpapers matching the luxury aesthetic in the design
 const SLIDES = [
@@ -41,22 +41,38 @@ const SOCIAL_LINKS = [
   {
     name: 'Instagram',
     icon: FiInstagram,
-    url: 'https://instagram.com/rj.captures_',
+    url: 'https://www.instagram.com/rj.captures_/',
+    external: true,
   },
   {
     name: 'YouTube',
     icon: FiYoutube,
-    url: 'https://youtube.com/@rohanjha9260?si=uY4cwqZbCVowMrln',
+    url: 'https://www.youtube.com/@rohanjha9260',
+    external: true,
   },
   {
-    name: 'LinkedIn',
-    icon: FiLinkedin,
-    url: 'https://www.linkedin.com/in/rohan-jha-027581290',
+    name: 'Pinterest',
+    icon: FaPinterestP,
+    url: 'https://pin.it/ChesusyZS',
+    external: true,
   },
   {
-    name: 'GitHub',
-    icon: FiGithub,
-    url: 'https://github.com/RohanJha-dev',
+    name: 'Facebook Page',
+    icon: FaFlag,
+    url: 'https://www.facebook.com/share/1AKTfYzjN3/',
+    external: true,
+  },
+  {
+    name: 'Facebook',
+    icon: FaFacebookF,
+    url: 'https://www.facebook.com/profile.php?id=61574357384042',
+    external: true,
+  },
+  {
+    name: 'Email',
+    icon: FiMail,
+    url: 'mailto:rjcaptures.photography@gmail.com',
+    external: false,
   },
 ]
 
@@ -82,7 +98,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full min-h-screen h-[100dvh] overflow-hidden bg-black text-white flex flex-col justify-between select-none"
+      className="relative w-full min-h-[100dvh] overflow-hidden bg-black text-white flex flex-col justify-between select-none"
     >
       {/* ── Layer 1: Background Carousel Slides with Ken Burns Effect ── */}
       <div className="absolute inset-0 overflow-hidden z-0">
@@ -114,7 +130,7 @@ export default function Hero() {
       <div className="h-20 sm:h-24 w-full relative z-10" />
 
       {/* ── Layer 3: Main Left-Aligned Hero Content ── */}
-      <div className="relative z-10 w-full md:w-[80%] mx-auto px-6 md:px-0 py-4 sm:py-6 flex-1 flex flex-col justify-center">
+      <div className="relative z-10 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 py-4 sm:py-6 flex-1 flex flex-col justify-center">
         <div className="max-w-xl">
           {/* Overline Category */}
           <motion.div
@@ -134,7 +150,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.35 }}
           >
-            <h1 className="font-playfair text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] drop-shadow-2xl">
+            <h1 className="font-playfair text-4xl min-[380px]:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] drop-shadow-2xl">
               <span className="text-white">RJ </span>
               <span className="bg-gradient-to-r from-[#ffffff] via-[#f7e6b5] to-[#d4af37] bg-clip-text text-transparent">
                 Captures
@@ -198,9 +214,9 @@ export default function Hero() {
       </div>
 
       {/* ── Layer 4: Bottom Section (Delhi India Pill & Socials on Right) ── */}
-      <div className="relative z-10 w-full md:w-[80%] mx-auto px-6 md:px-0 pb-20 sm:pb-8 flex items-end justify-end">
+      <div className="relative z-10 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 pb-[calc(9rem+env(safe-area-inset-bottom))] md:pb-8 flex items-end justify-end">
         {/* Location Pill & Socials */}
-        <div className="flex flex-col items-end gap-3 mr-16 lg:mr-12">
+        <div className="flex flex-col items-end gap-3">
           {/* Delhi India Pill (Matches Mobile Mockup Screen 1) */}
           <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-gold/30 shadow-lg text-xs text-white/90">
             <FiMapPin className="text-gold text-xs" />
@@ -217,9 +233,11 @@ export default function Hero() {
                 <a
                   key={item.name}
                   href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(item.external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
                   title={item.name}
+                  aria-label={item.name}
                   className="hover:text-gold hover:scale-115 active:scale-95 transition-all duration-300 p-1"
                 >
                   <Icon className="w-4 h-4" />

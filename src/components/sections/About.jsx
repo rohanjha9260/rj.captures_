@@ -111,15 +111,15 @@ export default function About() {
     <section
       id="about"
       ref={ref}
-      className="relative py-20 w-full md:w-[80%] mx-auto px-6 md:px-0 overflow-hidden text-theme-text"
+      className="relative py-14 sm:py-20 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 overflow-hidden text-theme-text"
     >
       {/* ── Background Subtle Glow ── */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-gold/3 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(212,175,55,0.07)_0%,transparent_70%)] rounded-full pointer-events-none" />
 
       {/* ══════════════════════════════════════════════════════════════════
           1. TOP HERO: BIO (LEFT) + PHOTOGRAPHER PHOTO (RIGHT BLENDED)
           ══════════════════════════════════════════════════════════════════ */}
-      <div className="relative min-h-[460px] sm:min-h-[480px] flex items-center justify-between overflow-hidden -mx-6 px-6 sm:mx-0 sm:px-0 sm:rounded-3xl bg-theme-bg-sec sm:border sm:border-theme-border mb-12 sm:mb-16">
+      <div className="relative min-h-[420px] sm:min-h-[480px] flex items-center justify-between overflow-hidden -mx-4 px-4 sm:mx-0 sm:px-0 sm:rounded-3xl bg-theme-bg-sec sm:border sm:border-theme-border mb-10 sm:mb-16">
         {/* ── Photographer Photo (Full Screen Width on Mobile, Right Half on Desktop) ── */}
         <div className="absolute inset-0 sm:inset-auto sm:right-0 sm:top-0 sm:bottom-0 w-full sm:w-1/2 pointer-events-none z-0">
           <img
@@ -184,7 +184,7 @@ export default function About() {
           </div>
 
           {/* Narrative Bio */}
-          <p className="text-theme-text-sec text-xs sm:text-sm sm:text-base leading-relaxed font-light mt-4 max-w-md">
+          <p className="text-theme-text-sec text-sm sm:text-base leading-relaxed font-light mt-4 max-w-md">
             I am a passionate photographer capturing the beauty of nature, skies,
             and village life through cinematic visuals. Every frame tells a story,
             and I strive to preserve the raw emotions and breathtaking moments that
@@ -207,14 +207,14 @@ export default function About() {
         initial={{ opacity: 0, y: 20 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8, delay: 0.15 }}
-        className="mb-14 sm:mb-16 py-6 border-y border-theme-border flex items-center justify-between divide-x divide-theme-border text-center"
+        className="mb-12 sm:mb-16 py-6 border-y border-theme-border grid grid-cols-2 gap-y-5 sm:gap-y-0 sm:flex sm:items-center sm:justify-between sm:divide-x sm:divide-theme-border text-center"
       >
         {STATS.map((stat) => (
-          <div key={stat.label} className="flex-1 px-1 sm:px-3">
-            <span className="block font-playfair text-xl sm:text-3xl font-bold text-gold leading-tight">
+          <div key={stat.label} className="sm:flex-1 px-2 sm:px-3">
+            <span className="block font-playfair text-2xl sm:text-3xl font-bold text-gold leading-tight">
               {stat.value}
             </span>
-            <span className="block text-[9px] sm:text-xs font-sans tracking-wider uppercase text-theme-text-sec font-medium mt-1 sm:whitespace-nowrap">
+            <span className="block text-[10px] sm:text-xs font-sans tracking-wider uppercase text-theme-text-sec font-medium mt-1 sm:whitespace-nowrap">
               {stat.label}
             </span>
           </div>
@@ -233,7 +233,7 @@ export default function About() {
         </div>
 
         {/* 6 Expertise Items (Borderless & Balanced Across Laptop Width) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-y-7 gap-x-4 sm:gap-x-6">
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-y-5 sm:gap-y-7 gap-x-4 sm:gap-x-6">
           {EXPERTISE.map((item, index) => (
             <motion.div
               key={item.title}

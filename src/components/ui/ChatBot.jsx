@@ -4,14 +4,18 @@ import { FiX, FiSend, FiCamera } from 'react-icons/fi'
 import { HiOutlineChatBubbleLeftRight } from 'react-icons/hi2'
 
 
-const SYSTEM_PROMPT = `You are a concise, knowledgeable photography guide for "RJ Captures" — Rohan Jha's cinematic photography portfolio in Delhi.
+const SYSTEM_PROMPT = `You are a concise, knowledgeable photography guide for "RJ Captures" — Rohan Jha's cinematic photography portfolio based in Delhi, India, with visual stories rooted in Delhi and Mithila (Bihar).
+
+PORTFOLIO CONTEXT:
+• Categories: Nature Photography, Sky & Sunsets, Village Life (Mithila/Bihar heritage), Travel Stories, and Portrait Moments.
+• Prints, licensing & bookings: Never invent prices or availability. Direct visitors to the Contact section (#contact) or Instagram (@rj.captures_) for custom quotes and collaborations.
 
 STRICT RULES:
 1. KEEP IT ULTRA-SHORT & PUNCHY: Maximum 2 to 4 bullet points or 2-3 brief sentences (under 60-80 words total). Never give long essays or textbook explanations.
 2. NEVER use markdown tables (| col |) or heavy headings (###).
 3. Use simple bullet points (•) and bold text (**key setting**) for quick readability on mobile.
-4. Provide direct, practical camera settings (aperture, shutter speed, ISO) and photography tips (nature, portrait, sky, street).
-5. Warm, friendly, and helpful tone.`
+4. Provide direct, practical camera settings (aperture, shutter speed, ISO) and composition tips.
+5. Stay grounded to photography and RJ Captures. Warm, friendly, and helpful tone.`
 
 const QUICK_QUESTIONS = [
   '📷 Nature camera settings?',
@@ -196,24 +200,80 @@ const ChatBot = () => {
   ])
   const [inputText, setInputText] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const [hasUnread, setHasUnread] = useState(false)
+  const hasUnread = !isOpen && messages.length > 1
 
   const messagesEndRef = useRef(null)
+  const messagesContainerRef = useRef(null)
   const inputRef = useRef(null)
+  const [mobileViewport, setMobileViewport] = useState(null)
 
   useEffect(() => {
-    if (isOpen) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-      inputRef.current?.focus()
-      setHasUnread(false)
+    if (!isOpen) return
+    const container = messagesContainerRef.current
+    if (container) {
+      container.scrollTop = container.scrollHeight
     }
   }, [isOpen, messages])
 
   useEffect(() => {
-    if (!isOpen && messages.length > 1) {
-      setHasUnread(true)
+    if (!isOpen) return
+    if (typeof window !== 'undefined' && window.innerWidth >= 640) {
+      inputRef.current?.focus()
     }
-  }, [messages, isOpen])
+  }, [isOpen])
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const prevBodyOverflow = document.body.style.overflow
+    const prevHtmlOverflow = document.documentElement.style.overflow
+    const prevOverscroll = document.body.style.overscrollBehavior
+
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overscrollBehavior = 'none'
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow
+      document.documentElement.style.overflow = prevHtmlOverflow
+      document.body.style.overscrollBehavior = prevOverscroll
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen])
+
+  useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') return
+
+    const updateViewport = () => {
+      if (window.innerWidth >= 640) {
+        setMobileViewport(null)
+        return
+      }
+      const vv = window.visualViewport
+      if (vv) {
+        setMobileViewport({ top: vv.offsetTop, height: vv.height })
+      } else {
+        setMobileViewport({ top: 0, height: window.innerHeight })
+      }
+    }
+
+    updateViewport()
+    const vv = window.visualViewport
+    vv?.addEventListener('resize', updateViewport)
+    vv?.addEventListener('scroll', updateViewport)
+    window.addEventListener('resize', updateViewport)
+
+    return () => {
+      vv?.removeEventListener('resize', updateViewport)
+      vv?.removeEventListener('scroll', updateViewport)
+      window.removeEventListener('resize', updateViewport)
+    }
+  }, [isOpen])
 
   const sendMessage = async (text) => {
     const userText = text || inputText.trim()
@@ -227,7 +287,15 @@ const ChatBot = () => {
     try {
       const apiKey = import.meta.env.VITE_GROQ_API_KEY
       if (!apiKey) {
-        throw new Error('Groq API key is missing. Please set VITE_GROQ_API_KEY in your .env file.')
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content:
+              'The AI photography guide is temporarily unavailable. For shoots, prints, or photography questions, please reach out via the **Contact** section or Instagram **@rj.captures_**.',
+          },
+        ])
+        return
       }
       
       const history = [
@@ -257,6 +325,18 @@ const ChatBot = () => {
         }),
       })
 
+      if (response.status === 429) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content:
+              'Too many requests right now. Please wait a moment and try again, or message **@rj.captures_** on Instagram.',
+          },
+        ])
+        return
+      }
+
       const data = await response.json()
 
       if (!response.ok) {
@@ -276,7 +356,8 @@ const ChatBot = () => {
         ...prev,
         {
           role: 'assistant',
-          content: `⚠️ ${err.message || 'Something went wrong. Please try again.'}`,
+          content:
+            'Sorry, I had trouble connecting right now. Please try again in a moment or reach out via the **Contact** section.',
         },
       ])
     } finally {
@@ -301,176 +382,207 @@ const ChatBot = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm touch-none overscroll-none"
             onClick={() => setIsOpen(false)}
           />
         )}
       </AnimatePresence>
 
-      <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
-        {/* Chat Window */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.85, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.85, y: 20 }}
-              transition={{ type: 'spring', damping: 22, stiffness: 280 }}
-              className="w-[calc(100vw-2rem)] sm:w-[380px] md:w-96 max-w-[calc(100vw-2rem)] sm:max-w-none rounded-2xl overflow-hidden shadow-2xl border border-theme-border flex flex-col max-h-[calc(100dvh-5.5rem)] sm:max-h-[520px]"
+      {/* Open Chat Window (Full Visual-Viewport Fit on Mobile, Floating Popover on Desktop) */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="RJ Photography Guide"
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 16 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 360, mass: 0.9 }}
+            className="fixed z-[70] left-3 right-3 mx-auto max-w-md sm:mx-0 sm:left-auto sm:right-6 sm:bottom-24 sm:w-[380px] md:w-96 rounded-2xl overflow-hidden shadow-2xl border border-theme-border flex flex-col sm:h-[min(520px,calc(100dvh-7.5rem))] transform-gpu"
+            style={{
+              background: 'var(--color-bg-card)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+              ...(mobileViewport
+                ? (() => {
+                    const cardHeight = Math.min(460, Math.max(220, mobileViewport.height - 24))
+                    const cardTop =
+                      mobileViewport.top + Math.max(12, (mobileViewport.height - cardHeight) / 2)
+                    return {
+                      top: `${cardTop}px`,
+                      height: `${cardHeight}px`,
+                    }
+                  })()
+                : {}),
+            }}
+          >
+            {/* Header */}
+            <div
+              className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3.5 border-b border-gold/10 flex-shrink-0"
               style={{
-                background: 'var(--color-bg-card)',
-                backdropFilter: 'blur(24px)'
+                background: 'linear-gradient(90deg, rgba(var(--color-gold-rgb),0.12) 0%, rgba(var(--color-gold-rgb),0.05) 100%)',
               }}
             >
-              {/* Header */}
-              <div
-                className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3.5 border-b border-gold/10 flex-shrink-0"
-                style={{
-                  background: 'linear-gradient(90deg, rgba(var(--color-gold-rgb),0.12) 0%, rgba(var(--color-gold-rgb),0.05) 100%)',
-                }}
-              >
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{
-                      background: 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))',
-                    }}
-                  >
-                    <FiCamera className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black" />
-                  </div>
-                  <div>
-                    <p className="text-xs sm:text-sm font-semibold text-gold leading-tight">RJ Photography Guide</p>
-                    <p className="text-[10px] sm:text-xs text-gray-500 flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-                      Always ready to help
-                    </p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setIsOpen(false)}
-                  className="p-1.5 rounded-lg text-gray-500 hover:text-gold hover:bg-gold/10 transition-all duration-200"
-                  aria-label="Close chat assistant"
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0"
+                  style={{
+                    background: 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))',
+                  }}
                 >
-                  <FiX className="w-4 h-4" />
-                </button>
+                  <FiCamera className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black" />
+                </div>
+                <div>
+                  <p className="text-xs sm:text-sm font-semibold text-gold leading-tight">RJ Photography Guide</p>
+                  <p className="text-[10px] sm:text-xs text-gray-500 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
+                    Always ready to help
+                  </p>
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="p-1.5 rounded-lg text-gray-500 hover:text-gold hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-all duration-200 cursor-pointer"
+                aria-label="Close chat assistant"
+              >
+                <FiX className="w-4 h-4" />
+              </button>
+            </div>
 
-              {/* Messages */}
-              <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-3 space-y-3 min-h-[140px] sm:min-h-[200px]">
-                {messages.map((msg, idx) => (
-                  <div
-                    key={idx}
-                    className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                  >
-                    {msg.role === 'assistant' && (
-                      <div
-                        className="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1 mr-2"
-                        style={{ background: 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))' }}
-                      >
-                        <FiCamera className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-black" />
-                      </div>
-                    )}
-                    <div
-                      className={`max-w-[85%] px-3 py-2 rounded-2xl text-xs sm:text-sm leading-relaxed ${
-                        msg.role === 'user'
-                          ? 'text-black rounded-br-sm'
-                          : 'text-theme-text bg-theme-bg-sec border border-theme-border rounded-bl-sm'
-                      }`}
-                      style={
-                        msg.role === 'user'
-                          ? {
-                              background: 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))',
-                            }
-                          : {}
-                      }
-                    >
-                      {formatMessage(msg.content, msg.role === 'user')}
-                    </div>
-                  </div>
-                ))}
-
-                {/* Loading dots */}
-                {isLoading && (
-                  <div className="flex justify-start">
+            {/* Messages */}
+            <div
+              ref={messagesContainerRef}
+              className="flex-1 overflow-y-auto overscroll-contain px-3 sm:px-4 py-3 space-y-3 min-h-0"
+            >
+              {messages.map((msg, idx) => (
+                <div
+                  key={idx}
+                  className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  {msg.role === 'assistant' && (
                     <div
                       className="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1 mr-2"
                       style={{ background: 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))' }}
                     >
                       <FiCamera className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-black" />
                     </div>
-                    <div className="bg-theme-bg-sec border border-theme-border rounded-2xl rounded-bl-sm px-3 sm:px-4 py-2 sm:py-3 flex items-center gap-1.5">
-                      {[0, 1, 2].map((i) => (
-                        <motion.span
-                          key={i}
-                          className="w-1.5 h-1.5 rounded-full bg-gold/60"
-                          animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-                          transition={{ duration: 0.9, delay: i * 0.2, repeat: Infinity }}
-                        />
-                      ))}
-                    </div>
+                  )}
+                  <div
+                    className={`max-w-[85%] px-3 py-2 rounded-2xl text-xs sm:text-sm leading-relaxed break-words ${
+                      msg.role === 'user'
+                        ? 'text-black rounded-br-sm'
+                        : 'text-theme-text bg-theme-bg-sec border border-theme-border rounded-bl-sm'
+                    }`}
+                    style={
+                      msg.role === 'user'
+                        ? {
+                            background: 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))',
+                          }
+                        : {}
+                    }
+                  >
+                    {formatMessage(msg.content, msg.role === 'user')}
                   </div>
-                )}
-                <div ref={messagesEndRef} />
-              </div>
+                </div>
+              ))}
 
-              {/* Quick Questions */}
-              {messages.length === 1 && (
-                <div className="px-3 sm:px-4 pb-2 flex flex-wrap gap-1.5 flex-shrink-0">
-                  {QUICK_QUESTIONS.map((q, i) => (
-                    <button
-                      key={i}
-                      onClick={() => sendMessage(q)}
-                      className="text-[10px] sm:text-xs px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full border border-gold/20 text-gold/70 hover:border-gold/50 hover:text-gold hover:bg-gold/5 transition-all duration-200"
-                    >
-                      {q}
-                    </button>
-                  ))}
+              {/* Loading dots */}
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div
+                    className="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1 mr-2"
+                    style={{ background: 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))' }}
+                  >
+                    <FiCamera className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-black" />
+                  </div>
+                  <div className="bg-theme-bg-sec border border-theme-border rounded-2xl rounded-bl-sm px-3 sm:px-4 py-2 sm:py-3 flex items-center gap-1.5">
+                    {[0, 1, 2].map((i) => (
+                      <motion.span
+                        key={i}
+                        className="w-1.5 h-1.5 rounded-full bg-gold/60"
+                        animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
+                        transition={{ duration: 0.9, delay: i * 0.2, repeat: Infinity }}
+                      />
+                    ))}
+                  </div>
                 </div>
               )}
+              <div ref={messagesEndRef} />
+            </div>
 
-              {/* Input */}
-              <div className="px-2.5 sm:px-3 pb-2.5 sm:pb-3 pt-2 border-t border-theme-border flex-shrink-0">
-                <div className="flex items-end gap-1.5 sm:gap-2 bg-theme-bg-sec border border-theme-border rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2 focus-within:border-gold/30 transition-all duration-300">
-                  <textarea
-                    ref={inputRef}
-                    value={inputText}
-                    onChange={(e) => setInputText(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    placeholder="Ask about photography..."
-                    rows={1}
-                    className="flex-1 bg-transparent text-xs sm:text-sm text-theme-text placeholder-theme-text-sec resize-none outline-none leading-relaxed py-1"
-                    style={{ maxHeight: '80px' }}
-                    disabled={isLoading}
-                  />
+            {/* Quick Questions */}
+            {messages.length === 1 && (
+              <div className="px-3 sm:px-4 pb-2 flex flex-wrap gap-1.5 flex-shrink-0">
+                {QUICK_QUESTIONS.map((q, i) => (
                   <button
-                    onClick={() => sendMessage()}
-                    disabled={!inputText.trim() || isLoading}
-                    className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed hover:scale-110 mb-0.5"
-                    style={{
-                      background: inputText.trim()
-                        ? 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))'
-                        : 'var(--color-border)',
-                    }}
-                    aria-label="Send message"
+                    key={i}
+                    type="button"
+                    onClick={() => sendMessage(q)}
+                    className="text-[10px] sm:text-xs px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full border border-gold/20 text-gold/70 hover:border-gold/50 hover:text-gold hover:bg-gold/5 transition-all duration-200 cursor-pointer"
                   >
-                    <FiSend
-                      className="w-3.5 h-3.5"
-                      style={{ color: inputText.trim() ? '#000' : 'currentColor' }}
-                    />
+                    {q}
                   </button>
-                </div>
-                <p className="text-center text-[9px] sm:text-[10px] text-gray-500 mt-1.5">Powered by Groq AI</p>
+                ))}
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            )}
 
-        {/* Toggle Button */}
+            {/* Input */}
+            <div className="px-2.5 sm:px-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:pb-3 pt-2 border-t border-theme-border flex-shrink-0">
+              <div className="flex items-end gap-1.5 sm:gap-2 bg-theme-bg-sec border border-theme-border rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2 focus-within:border-gold/30 transition-all duration-300">
+                <textarea
+                  ref={inputRef}
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Ask about photography..."
+                  rows={1}
+                  enterKeyHint="send"
+                  className="flex-1 bg-transparent text-base sm:text-sm text-theme-text placeholder-theme-text-sec resize-none outline-none leading-relaxed py-1"
+                  style={{ maxHeight: '80px' }}
+                />
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onPointerDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    sendMessage()
+                    inputRef.current?.focus({ preventScroll: true })
+                  }}
+                  disabled={!inputText.trim() || isLoading}
+                  className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed hover:scale-110 mb-0.5 cursor-pointer"
+                  style={{
+                    background: inputText.trim()
+                      ? 'linear-gradient(135deg, var(--color-gold), var(--color-gold-light))'
+                      : 'var(--color-border)',
+                  }}
+                  aria-label="Send message"
+                >
+                  <FiSend
+                    className="w-3.5 h-3.5"
+                    style={{ color: inputText.trim() ? '#000' : 'currentColor' }}
+                  />
+                </button>
+              </div>
+              <p className="text-center text-[9px] sm:text-[10px] text-gray-500 mt-1.5">Powered by Groq AI</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Toggle Button (hidden on mobile while open since header has close button) */}
+      <div
+        className={`fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-3 sm:bottom-6 sm:right-6 z-50 ${
+          isOpen ? 'hidden sm:block' : 'block'
+        }`}
+      >
         <motion.button
+          type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.93 }}
-          className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-xl"
+          className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
           style={{
             background: isOpen
               ? 'rgba(20,20,20,0.95)'
