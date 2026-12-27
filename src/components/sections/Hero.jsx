@@ -3,10 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   FiInstagram,
   FiYoutube,
-  FiMail,
   FiMapPin,
 } from 'react-icons/fi'
-import { FaFacebookF, FaPinterestP, FaFlag } from 'react-icons/fa'
+import { FaFacebookF, FaPinterestP, FaFlag, FaFlickr } from 'react-icons/fa'
 
 // 5 curated cinematic wallpapers matching the luxury aesthetic in the design
 const SLIDES = [
@@ -69,10 +68,10 @@ const SOCIAL_LINKS = [
     external: true,
   },
   {
-    name: 'Email',
-    icon: FiMail,
-    url: 'mailto:rjcaptures.photography@gmail.com',
-    external: false,
+    name: 'Flickr',
+    icon: FaFlickr,
+    url: 'https://www.flickr.com/people/205114989@N07/',
+    external: true,
   },
 ]
 
