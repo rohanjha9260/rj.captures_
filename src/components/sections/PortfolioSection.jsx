@@ -221,7 +221,7 @@ export default function PortfolioSection() {
     <section
       id="portfolio"
       ref={ref}
-      className="relative py-14 sm:py-20 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 overflow-hidden"
+      className="relative py-10 sm:py-16 w-full md:w-[90%] lg:w-[80%] mx-auto px-4 sm:px-6 md:px-0 overflow-hidden"
     >
       {/* Background glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[radial-gradient(circle,rgba(212,175,55,0.07)_0%,transparent_70%)] rounded-full pointer-events-none" />
@@ -231,7 +231,7 @@ export default function PortfolioSection() {
         initial={{ opacity: 0, y: 20 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}
-        className="mb-10 sm:mb-14"
+        className="mb-5 sm:mb-8"
       >
         <span className="text-gold text-xs sm:text-sm tracking-[0.28em] font-semibold uppercase block mb-2">
           Our Work
@@ -256,7 +256,7 @@ export default function PortfolioSection() {
       </motion.div>
 
       {/* ── Animated Frosted-Glass Folder Grid (Adapted from Figma) ── */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-2 sm:mb-3 flex items-center justify-between">
         <span className="text-sm sm:text-base font-medium text-theme-text-sec tracking-wide">
           Collections
         </span>
@@ -265,9 +265,10 @@ export default function PortfolioSection() {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-12 pt-4">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3.5 gap-y-4 sm:gap-x-6 sm:gap-y-6 pt-1">
         {CATEGORIES.map((cat, index) => {
           const previewImages = cat.images.slice(0, 4)
+          const isLastOdd = index === CATEGORIES.length - 1 && CATEGORIES.length % 2 === 1
           const fanClasses = [
             'translate-x-[-16px] translate-y-[12px] -rotate-[4deg] scale-[0.88] group-hover:translate-x-[-48px] group-hover:translate-y-[-36px] group-hover:-rotate-[18deg] group-hover:scale-100 group-focus-visible:translate-x-[-48px] group-focus-visible:translate-y-[-36px] group-focus-visible:-rotate-[18deg] group-focus-visible:scale-100',
             'translate-x-[-6px] translate-y-[8px] rotate-[1.5deg] scale-[0.9] group-hover:translate-x-[-16px] group-hover:translate-y-[-48px] group-hover:-rotate-[3deg] group-hover:scale-[1.03] group-focus-visible:translate-x-[-16px] group-focus-visible:translate-y-[-48px] group-focus-visible:-rotate-[3deg] group-focus-visible:scale-[1.03]',
@@ -284,7 +285,9 @@ export default function PortfolioSection() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.45, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => openCategory(cat, e)}
-              className="group relative flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-2xl pt-8 sm:pt-12 pb-2 cursor-pointer"
+              className={`group relative flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-2xl pt-3 sm:pt-6 pb-1 cursor-pointer ${
+                isLastOdd ? 'col-span-2 lg:col-span-1 w-full max-w-[200px] sm:max-w-[240px] lg:max-w-none mx-auto' : ''
+              }`}
             >
               {/* Folder Stage */}
               <div className="relative w-full max-w-[200px] sm:max-w-[240px] aspect-[271/201] mx-auto">
@@ -342,12 +345,12 @@ export default function PortfolioSection() {
                     className="absolute inset-0 w-full h-full object-cover select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                   />
 
-                  {/* Subtle Golden Tint & Readability Scrim */}
+                  {/* Subtle Top/Bottom Readability Scrim */}
                   <div
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        'linear-gradient(160deg, rgba(212,175,55,0.22) 0%, rgba(10,8,4,0.16) 45%, rgba(10,8,4,0.58) 100%)',
+                        'linear-gradient(180deg, rgba(10,8,4,0.45) 0%, rgba(10,8,4,0.06) 36%, rgba(10,8,4,0.52) 100%)',
                     }}
                   />
 
@@ -366,7 +369,7 @@ export default function PortfolioSection() {
               </div>
 
               {/* Label & Photo Count Pill (Matches Figma Final Output) */}
-              <div className="mt-4 sm:mt-5 flex flex-col items-center gap-1.5 sm:gap-2">
+              <div className="mt-2.5 sm:mt-3.5 flex flex-col items-center gap-1">
                 <h3 className="font-playfair text-base sm:text-xl font-bold text-theme-text group-hover:text-gold transition-colors leading-tight">
                   {cat.title.replace(' Photography', '')}
                 </h3>
