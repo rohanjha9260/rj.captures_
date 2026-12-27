@@ -118,6 +118,24 @@ export default function About() {
       {/* ── Background Subtle Glow ── */}
       <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(212,175,55,0.07)_0%,transparent_70%)] rounded-full pointer-events-none" />
 
+      {/* ── Section Header (Matches Portfolio / Moments / Social Profiles) ── */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6 }}
+        className="text-left mb-8 sm:mb-12"
+      >
+        <span className="text-gold text-xs sm:text-sm tracking-[0.28em] font-semibold uppercase block mb-2">
+          About Me
+        </span>
+        <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-theme-text tracking-tight">
+          My Profile
+        </h2>
+        <p className="text-sm sm:text-base text-theme-text-sec max-w-xl mt-3 font-light leading-relaxed">
+          The story, vision, and craft behind RJ Captures.
+        </p>
+      </motion.div>
+
       {/* ── Mobile Profile Card (Glass Portrait Layout) ── */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
